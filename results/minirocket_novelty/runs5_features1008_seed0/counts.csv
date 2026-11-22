@@ -1,0 +1,4 @@
+split,n_windows,n_runs,window_size,n_channels
+train,300,5,24,52
+val,300,5,24,52
+normal_test,590,5,24,52
