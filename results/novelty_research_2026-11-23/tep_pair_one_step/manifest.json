@@ -1,0 +1,58 @@
+{
+  "config": {
+    "hypothesis": "After the timescale ablation, test whether a one-step change forecast with the same 39-sample warmup retains the hard-fault complementarity with whitened VAR energy. Reuse the predeclared pair fusion and budgets unchanged.",
+    "branch_budgets": [
+      0.02,
+      0.025
+    ],
+    "joint_budgets": [
+      0.025,
+      0.05
+    ],
+    "faults": [
+      3,
+      9,
+      15
+    ]
+  },
+  "faults": [
+    3,
+    9,
+    15
+  ],
+  "forecast_horizons": [
+    1
+  ],
+  "thresholds": {
+    "pair_split_0.02": 1.0,
+    "pair_split_0.025": 1.0,
+    "pair_max_0.025": 1.453664673178021,
+    "pair_max_0.05": 1.179666731920767,
+    "pair_cov_0.025": 65.77904650223547,
+    "pair_cov_0.05": 59.85053859757703
+  },
+  "branch_limits": {
+    "0.02": [
+      2.1358762295551363,
+      3.0189495527048367
+    ],
+    "0.025": [
+      2.0436131728202707,
+      2.885883385010538
+    ]
+  },
+  "normal_reference_scales": [
+    1.603601200965683,
+    2.6426004555654155
+  ],
+  "normal_reference_rank_correlation": [
+    [
+      1.0,
+      0.08397012615441965
+    ],
+    [
+      0.08397012615441966,
+      1.0
+    ]
+  ]
+}

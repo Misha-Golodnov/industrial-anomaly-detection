@@ -17,7 +17,11 @@ from industrial_novelty.data.experiment import (
     build_experiment,
     split_run_ids,
 )
-from industrial_novelty.data.limited import LimitedTEPLoader, load_tep_run_ids
+from industrial_novelty.data.limited import (
+    LimitedTEPLoader,
+    iter_tep_fault_frames,
+    load_tep_run_ids,
+)
 from industrial_novelty.data.loading import load_tep_file
 
 
@@ -104,6 +108,17 @@ class LimitedReaderTests(unittest.TestCase):
             metadata.columns[:3], ("faultNumber", "simulationRun", "sample")
         )
         self.assertEqual(metadata.runs.n_rows.tolist(), [12] * 6)
+
+    def test_fault_batches_keep_all_runs_and_requested_order(self):
+        path = self.write("TEP_Faulty_Testing.RData", source_frame((1, 2, 3)))
+        expected = load_tep_file(path)
+        actual = dict(iter_tep_fault_frames(path, [3, 1], batch_size=1))
+        self.assertEqual(list(actual), [3, 1])
+        for fault, frame in actual.items():
+            pd.testing.assert_frame_equal(
+                frame.reset_index(drop=True),
+                expected[expected.faultNumber.eq(fault)].reset_index(drop=True),
+            )
 
     def test_training_selection_splits_full_run_ids_before_cap(self):
         frame = source_frame()

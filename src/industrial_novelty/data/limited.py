@@ -1,9 +1,9 @@
-"""Memory-bounded TEP run selection for explicitly reduced experiments.
+"""Memory-bounded TEP run selection for capped and batched experiments.
 
-The default project reader is unchanged. This optional reader scans an RData
-file twice, retaining only compact run metadata in the first pass and selected
-rows in the second. A full numeric column still exists transiently inside
-pyreadr/librdata; this is not an arbitrary-size constant-memory streaming API.
+The default project reader is unchanged. The bounded reader first scans the
+RData file to collect compact run metadata, then reads only the selected rows
+in a separate pass for each batch. pyreadr/librdata still holds one full numeric
+source column transiently.
 
 The private pyreadr callback interface is intentionally guarded. TEP's numeric
 data-frame schema and contiguous runs are validated rather than assumed.
@@ -12,6 +12,7 @@ data-frame schema and contiguous runs are validated rather than assumed.
 from __future__ import annotations
 
 import importlib.metadata
+from collections.abc import Iterator, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -267,6 +268,31 @@ def _selected_frame(path: Path, metadata: TEPRunMetadata, selected: pd.DataFrame
     for name in ID_COLUMNS:
         frame[name] = frame[name].astype(np.int32)
     return frame
+
+
+def iter_tep_fault_frames(
+    path: Path, faults: Sequence[int], *, batch_size: int = 4
+) -> Iterator[tuple[int, pd.DataFrame]]:
+    """Read every run of the requested faults through the bounded RData reader."""
+    if batch_size < 1:
+        raise ValueError("A TEP batch must contain at least one fault type.")
+    original = path.stat()
+    metadata = load_tep_run_ids(path)
+    missing = set(faults) - set(metadata.runs.faultNumber)
+    if missing:
+        raise ValueError(f"Fault IDs missing from the RData file: {sorted(missing)}.")
+    for start in range(0, len(faults), batch_size):
+        batch = faults[start : start + batch_size]
+        selected = metadata.runs.loc[metadata.runs.faultNumber.isin(batch)]
+        frame = _selected_frame(path, metadata, selected)
+        current = path.stat()
+        if (original.st_size, original.st_mtime_ns) != (
+            current.st_size,
+            current.st_mtime_ns,
+        ):
+            raise ValueError("RData file changed during batched reading.")
+        for fault in batch:
+            yield fault, frame.loc[frame.faultNumber.eq(fault)]
 
 
 class LimitedTEPLoader:

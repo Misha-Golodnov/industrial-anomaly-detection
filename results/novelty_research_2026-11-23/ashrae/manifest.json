@@ -1,0 +1,3032 @@
+{
+  "config": {
+    "window": 48,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "bands": [
+      null,
+      40,
+      45,
+      50
+    ],
+    "alpha": 0.05,
+    "hypotheses": {
+      "transition": "Temperature setpoint, entering condenser water and their within-window changes explain nuisance variation. A shared conditional mean with local shrinkage covariance reduces false alarms on normal transients and held-out bands.",
+      "cluster": "Clustering only exogenous context produces more robust variance estimates for distinct operating modes than a single residual covariance.",
+      "adaptive_thresholds": "A context-local, partially pooled calibration threshold improves false-alarm stability across observed modes while preserving mild-fault recall. Outside calibration support it falls back to a pooled threshold.",
+      "load_proxy": "Return water temperature minus the chilled-water setpoint can distinguish changing demand from a fault. Treat it as a separate sensitivity analysis because a fault can also perturb return temperature.",
+      "commissioned": "A short confirmed-normal commissioning period in the previously unseen 50 F band improves later-block false alarms without retraining. Compare all methods, including the existing baseline, under the same target calibration protocol.",
+      "commissioned_refit": "After threshold-only commissioning suppressed both false and true alerts, test whether correcting the center and covariance of conditional residuals on the first three confirmed-normal target blocks retains more mild faults. All models in this follow-up calibrate on the next two blocks and test on the final five.",
+      "ashrae_fusion": "Whitening the joint normal score distribution of statistical, dynamic and convolution components improves low-FPR separation over an unweighted maximum."
+    }
+  },
+  "ensemble": [
+    "ashrae_precision",
+    "thermo_dynamic",
+    "mini_mahalanobis"
+  ],
+  "mini_backend": "sktime",
+  "splits": [
+    {
+      "protocol": "blocked",
+      "seed": 0,
+      "source_assignment": {
+        "23": "reference",
+        "25": "reference",
+        "21": "calibration",
+        "26": "calibration",
+        "22": "test",
+        "24": "test",
+        "28": "fit",
+        "19": "fit",
+        "27": "fit",
+        "20": "fit",
+        "12": "reference",
+        "18": "calibration",
+        "13": "test",
+        "16": "fit",
+        "10": "fit",
+        "14": "fit",
+        "17": "fit",
+        "15": "fit",
+        "11": "fit",
+        "5": "reference",
+        "4": "reference",
+        "9": "calibration",
+        "0": "calibration",
+        "8": "test",
+        "2": "test",
+        "1": "fit",
+        "6": "fit",
+        "7": "fit",
+        "3": "fit"
+      },
+      "target_fit_blocks": [],
+      "calibration_blocks": [
+        0,
+        9,
+        18,
+        21,
+        26
+      ],
+      "normal_test_blocks": [
+        2,
+        8,
+        13,
+        22,
+        24
+      ],
+      "thresholds": {
+        "ashrae_precision": 3161.937196699895,
+        "raw_lw": 948.8487604957946,
+        "invariant_precision": 1879.0433404691069,
+        "conditional_poly1": 1786.4471001821917,
+        "regime_static": 2014.2788226674318,
+        "regime_global": 1306.6585923880175,
+        "regime_cluster": 1287.5829900844521,
+        "regime_load_global": 2136.2914431035547,
+        "regime_load_cluster": 2130.848015563039,
+        "regime_thermo_cluster": 874.989556083605,
+        "thermo_dynamic": 1320.6711691599965,
+        "mini_mahalanobis": 32643.93359375,
+        "cov_fusion": 1149.8723918218145,
+        "max_fusion": 6.01493717589067
+      },
+      "transition_cut": 3.6999969482421875,
+      "fusion_rank_correlation": [
+        [
+          1.0,
+          0.7007485268354835,
+          0.6868609651218347
+        ],
+        [
+          0.7007485268354835,
+          1.0,
+          0.4179009396400701
+        ],
+        [
+          0.6868609651218347,
+          0.4179009396400701,
+          1.0
+        ]
+      ]
+    },
+    {
+      "protocol": "blocked",
+      "seed": 1,
+      "source_assignment": {
+        "27": "reference",
+        "23": "reference",
+        "26": "calibration",
+        "19": "calibration",
+        "20": "test",
+        "21": "test",
+        "24": "fit",
+        "28": "fit",
+        "25": "fit",
+        "22": "fit",
+        "11": "reference",
+        "10": "calibration",
+        "17": "test",
+        "15": "fit",
+        "16": "fit",
+        "18": "fit",
+        "12": "fit",
+        "13": "fit",
+        "14": "fit",
+        "8": "reference",
+        "3": "reference",
+        "1": "calibration",
+        "6": "calibration",
+        "9": "test",
+        "7": "test",
+        "0": "fit",
+        "2": "fit",
+        "4": "fit",
+        "5": "fit"
+      },
+      "target_fit_blocks": [],
+      "calibration_blocks": [
+        1,
+        6,
+        10,
+        19,
+        26
+      ],
+      "normal_test_blocks": [
+        7,
+        9,
+        17,
+        20,
+        21
+      ],
+      "thresholds": {
+        "ashrae_precision": 258.9284974099211,
+        "raw_lw": 48.04384687960437,
+        "invariant_precision": 256.1531238664609,
+        "conditional_poly1": 134.09789020093575,
+        "regime_static": 149.55121294273863,
+        "regime_global": 110.17628038057042,
+        "regime_cluster": 147.84629543694243,
+        "regime_load_global": 200.56481229737486,
+        "regime_load_cluster": 221.8897222356534,
+        "regime_thermo_cluster": 419.5090375068807,
+        "thermo_dynamic": 286.36599862447775,
+        "mini_mahalanobis": 15371.1337890625,
+        "cov_fusion": 692.5585229779306,
+        "max_fusion": 4.308552233086836
+      },
+      "transition_cut": 4.400001525878906,
+      "fusion_rank_correlation": [
+        [
+          1.0,
+          0.2637840420449116,
+          0.5248287943940119
+        ],
+        [
+          0.2637840420449116,
+          1.0,
+          0.4425386207994904
+        ],
+        [
+          0.5248287943940119,
+          0.4425386207994904,
+          1.0
+        ]
+      ]
+    },
+    {
+      "protocol": "blocked",
+      "seed": 2,
+      "source_assignment": {
+        "21": "reference",
+        "19": "reference",
+        "26": "calibration",
+        "25": "calibration",
+        "28": "test",
+        "24": "test",
+        "22": "fit",
+        "23": "fit",
+        "27": "fit",
+        "20": "fit",
+        "14": "reference",
+        "18": "calibration",
+        "17": "test",
+        "11": "fit",
+        "16": "fit",
+        "13": "fit",
+        "12": "fit",
+        "15": "fit",
+        "10": "fit",
+        "3": "reference",
+        "2": "reference",
+        "8": "calibration",
+        "7": "calibration",
+        "5": "test",
+        "0": "test",
+        "4": "fit",
+        "9": "fit",
+        "6": "fit",
+        "1": "fit"
+      },
+      "target_fit_blocks": [],
+      "calibration_blocks": [
+        7,
+        8,
+        18,
+        25,
+        26
+      ],
+      "normal_test_blocks": [
+        0,
+        5,
+        17,
+        24,
+        28
+      ],
+      "thresholds": {
+        "ashrae_precision": 78.45764366915455,
+        "raw_lw": 32.52078719715578,
+        "invariant_precision": 61.14292046411015,
+        "conditional_poly1": 249.90789276806464,
+        "regime_static": 266.4302552941233,
+        "regime_global": 212.47449200058583,
+        "regime_cluster": 172.73739410048347,
+        "regime_load_global": 158.56052513766775,
+        "regime_load_cluster": 203.52612162218577,
+        "regime_thermo_cluster": 477.8800637020611,
+        "thermo_dynamic": 91.02990708032512,
+        "mini_mahalanobis": 1735.425048828125,
+        "cov_fusion": 324.62606173994027,
+        "max_fusion": 3.291526893988047
+      },
+      "transition_cut": 3.5,
+      "fusion_rank_correlation": [
+        [
+          1.0,
+          0.4351063829787234,
+          0.13614221724524075
+        ],
+        [
+          0.4351063829787234,
+          1.0,
+          0.2232922732362822
+        ],
+        [
+          0.13614221724524075,
+          0.2232922732362822,
+          1.0
+        ]
+      ]
+    },
+    {
+      "protocol": "blocked",
+      "seed": 3,
+      "source_assignment": {
+        "28": "reference",
+        "25": "reference",
+        "19": "calibration",
+        "21": "calibration",
+        "20": "test",
+        "23": "test",
+        "26": "fit",
+        "24": "fit",
+        "22": "fit",
+        "27": "fit",
+        "15": "reference",
+        "14": "calibration",
+        "10": "test",
+        "13": "fit",
+        "16": "fit",
+        "17": "fit",
+        "11": "fit",
+        "18": "fit",
+        "12": "fit",
+        "4": "reference",
+        "5": "reference",
+        "3": "calibration",
+        "7": "calibration",
+        "6": "test",
+        "2": "test",
+        "1": "fit",
+        "9": "fit",
+        "0": "fit",
+        "8": "fit"
+      },
+      "target_fit_blocks": [],
+      "calibration_blocks": [
+        3,
+        7,
+        14,
+        19,
+        21
+      ],
+      "normal_test_blocks": [
+        2,
+        6,
+        10,
+        20,
+        23
+      ],
+      "thresholds": {
+        "ashrae_precision": 99.16884640502707,
+        "raw_lw": 41.436224936160265,
+        "invariant_precision": 162.04414543630145,
+        "conditional_poly1": 128.04884922450836,
+        "regime_static": 117.99823323084857,
+        "regime_global": 177.66729066227143,
+        "regime_cluster": 160.78870013961657,
+        "regime_load_global": 224.02470988499906,
+        "regime_load_cluster": 194.69049454318136,
+        "regime_thermo_cluster": 483.6351379433424,
+        "thermo_dynamic": 582.6829592586527,
+        "mini_mahalanobis": 1992.5035400390625,
+        "cov_fusion": 1171.7828335060103,
+        "max_fusion": 5.407476670222152
+      },
+      "transition_cut": 4.099998474121094,
+      "fusion_rank_correlation": [
+        [
+          1.0,
+          0.39273011530193475,
+          0.4713308579245652
+        ],
+        [
+          0.39273011530193475,
+          1.0,
+          0.48166894664842674
+        ],
+        [
+          0.4713308579245652,
+          0.48166894664842674,
+          1.0
+        ]
+      ]
+    },
+    {
+      "protocol": "blocked",
+      "seed": 4,
+      "source_assignment": {
+        "20": "reference",
+        "19": "reference",
+        "26": "calibration",
+        "21": "calibration",
+        "28": "test",
+        "27": "test",
+        "25": "fit",
+        "23": "fit",
+        "22": "fit",
+        "24": "fit",
+        "10": "reference",
+        "13": "calibration",
+        "18": "test",
+        "12": "fit",
+        "16": "fit",
+        "15": "fit",
+        "17": "fit",
+        "14": "fit",
+        "11": "fit",
+        "6": "reference",
+        "2": "reference",
+        "0": "calibration",
+        "8": "calibration",
+        "7": "test",
+        "1": "test",
+        "3": "fit",
+        "5": "fit",
+        "4": "fit",
+        "9": "fit"
+      },
+      "target_fit_blocks": [],
+      "calibration_blocks": [
+        0,
+        8,
+        13,
+        21,
+        26
+      ],
+      "normal_test_blocks": [
+        1,
+        7,
+        18,
+        27,
+        28
+      ],
+      "thresholds": {
+        "ashrae_precision": 3863.3203720003585,
+        "raw_lw": 1131.927597525035,
+        "invariant_precision": 1686.1962345207867,
+        "conditional_poly1": 2297.9812951462377,
+        "regime_static": 2432.1041905866546,
+        "regime_global": 1929.0064698488063,
+        "regime_cluster": 1929.0064698488063,
+        "regime_load_global": 2990.8379504999643,
+        "regime_load_cluster": 2990.8379504999643,
+        "regime_thermo_cluster": 1561.8415677972619,
+        "thermo_dynamic": 928.8071197651263,
+        "mini_mahalanobis": 12871.5048828125,
+        "cov_fusion": 1272.2280403822547,
+        "max_fusion": 5.8586032032869735
+      },
+      "transition_cut": 3.580005168914795,
+      "fusion_rank_correlation": [
+        [
+          0.9999999999999999,
+          -0.13935262812568341,
+          0.47840271196325723
+        ],
+        [
+          -0.13935262812568341,
+          0.9999999999999999,
+          0.1526937376977473
+        ],
+        [
+          0.47840271196325723,
+          0.1526937376977473,
+          0.9999999999999999
+        ]
+      ]
+    },
+    {
+      "protocol": "hold40",
+      "seed": 0,
+      "source_assignment": {
+        "19": "test",
+        "20": "test",
+        "21": "test",
+        "22": "test",
+        "23": "test",
+        "24": "test",
+        "25": "test",
+        "26": "test",
+        "27": "test",
+        "28": "test",
+        "14": "reference",
+        "15": "calibration",
+        "12": "fit",
+        "16": "fit",
+        "13": "fit",
+        "18": "fit",
+        "17": "fit",
+        "10": "fit",
+        "11": "fit",
+        "2": "reference",
+        "9": "reference",
+        "3": "calibration",
+        "6": "calibration",
+        "0": "fit",
+        "4": "fit",
+        "8": "fit",
+        "7": "fit",
+        "5": "fit",
+        "1": "fit"
+      },
+      "target_fit_blocks": [],
+      "calibration_blocks": [
+        3,
+        6,
+        15
+      ],
+      "normal_test_blocks": [
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "thresholds": {
+        "ashrae_precision": 58.80328027974631,
+        "raw_lw": 50.367812809681396,
+        "invariant_precision": 48.67626784096768,
+        "conditional_poly1": 268.73239019055103,
+        "regime_static": 248.4064413884351,
+        "regime_global": 166.9632620374313,
+        "regime_cluster": 202.48841942750488,
+        "regime_load_global": 118.70526231665548,
+        "regime_load_cluster": 165.08247688465713,
+        "regime_thermo_cluster": 429.1361674235302,
+        "thermo_dynamic": 111.20844969762499,
+        "mini_mahalanobis": 6698.47900390625,
+        "cov_fusion": 383.96606445211376,
+        "max_fusion": 3.883241181077313
+      },
+      "transition_cut": 2.580002784729004,
+      "fusion_rank_correlation": [
+        [
+          0.9999999999999999,
+          0.37581632653061214,
+          0.6546938775510203
+        ],
+        [
+          0.37581632653061214,
+          0.9999999999999999,
+          0.4929591836734693
+        ],
+        [
+          0.6546938775510203,
+          0.4929591836734693,
+          0.9999999999999999
+        ]
+      ]
+    },
+    {
+      "protocol": "hold40",
+      "seed": 1,
+      "source_assignment": {
+        "19": "test",
+        "20": "test",
+        "21": "test",
+        "22": "test",
+        "23": "test",
+        "24": "test",
+        "25": "test",
+        "26": "test",
+        "27": "test",
+        "28": "test",
+        "17": "reference",
+        "10": "calibration",
+        "11": "fit",
+        "14": "fit",
+        "12": "fit",
+        "15": "fit",
+        "18": "fit",
+        "16": "fit",
+        "13": "fit",
+        "1": "reference",
+        "0": "reference",
+        "6": "calibration",
+        "9": "calibration",
+        "7": "fit",
+        "2": "fit",
+        "3": "fit",
+        "4": "fit",
+        "5": "fit",
+        "8": "fit"
+      },
+      "target_fit_blocks": [],
+      "calibration_blocks": [
+        6,
+        9,
+        10
+      ],
+      "normal_test_blocks": [
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "thresholds": {
+        "ashrae_precision": 65.41089340409435,
+        "raw_lw": 397.04234322711045,
+        "invariant_precision": 159.5274000308412,
+        "conditional_poly1": 282.68034976160664,
+        "regime_static": 282.03972948890777,
+        "regime_global": 353.11822487770155,
+        "regime_cluster": 353.11822487770155,
+        "regime_load_global": 336.26419324064847,
+        "regime_load_cluster": 336.26419324064847,
+        "regime_thermo_cluster": 169.64724197523452,
+        "thermo_dynamic": 64.58010344569087,
+        "mini_mahalanobis": 7545.6318359375,
+        "cov_fusion": 258.6292923285652,
+        "max_fusion": 3.4634401957986163
+      },
+      "transition_cut": 4.3000030517578125,
+      "fusion_rank_correlation": [
+        [
+          0.9999999999999999,
+          0.6315205327413984,
+          0.7018697174080081
+        ],
+        [
+          0.6315205327413984,
+          0.9999999999999999,
+          0.5639033552463074
+        ],
+        [
+          0.7018697174080081,
+          0.5639033552463074,
+          0.9999999999999999
+        ]
+      ]
+    },
+    {
+      "protocol": "hold40",
+      "seed": 2,
+      "source_assignment": {
+        "19": "test",
+        "20": "test",
+        "21": "test",
+        "22": "test",
+        "23": "test",
+        "24": "test",
+        "25": "test",
+        "26": "test",
+        "27": "test",
+        "28": "test",
+        "12": "reference",
+        "17": "calibration",
+        "16": "fit",
+        "15": "fit",
+        "18": "fit",
+        "13": "fit",
+        "14": "fit",
+        "10": "fit",
+        "11": "fit",
+        "3": "reference",
+        "9": "reference",
+        "4": "calibration",
+        "5": "calibration",
+        "6": "fit",
+        "8": "fit",
+        "7": "fit",
+        "1": "fit",
+        "2": "fit",
+        "0": "fit"
+      },
+      "target_fit_blocks": [],
+      "calibration_blocks": [
+        4,
+        5,
+        17
+      ],
+      "normal_test_blocks": [
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "thresholds": {
+        "ashrae_precision": 157.84491406382614,
+        "raw_lw": 69.79429150314616,
+        "invariant_precision": 93.84863668833354,
+        "conditional_poly1": 229.66941647955002,
+        "regime_static": 221.49568916589857,
+        "regime_global": 172.93818017604758,
+        "regime_cluster": 211.4977610172706,
+        "regime_load_global": 64.69527083045155,
+        "regime_load_cluster": 68.812020586751,
+        "regime_thermo_cluster": 978.262256665652,
+        "thermo_dynamic": 259.7803551402495,
+        "mini_mahalanobis": 4757.142578125,
+        "cov_fusion": 576.2067348001915,
+        "max_fusion": 4.597711827821371
+      },
+      "transition_cut": 4.100002288818359,
+      "fusion_rank_correlation": [
+        [
+          0.9999999999999999,
+          0.5312244897959183,
+          0.3891836734693877
+        ],
+        [
+          0.5312244897959183,
+          0.9999999999999999,
+          0.3251020408163265
+        ],
+        [
+          0.3891836734693877,
+          0.3251020408163265,
+          0.9999999999999999
+        ]
+      ]
+    },
+    {
+      "protocol": "hold40",
+      "seed": 3,
+      "source_assignment": {
+        "19": "test",
+        "20": "test",
+        "21": "test",
+        "22": "test",
+        "23": "test",
+        "24": "test",
+        "25": "test",
+        "26": "test",
+        "27": "test",
+        "28": "test",
+        "17": "reference",
+        "10": "calibration",
+        "12": "fit",
+        "11": "fit",
+        "14": "fit",
+        "16": "fit",
+        "15": "fit",
+        "13": "fit",
+        "18": "fit",
+        "5": "reference",
+        "4": "reference",
+        "0": "calibration",
+        "3": "calibration",
+        "6": "fit",
+        "9": "fit",
+        "1": "fit",
+        "8": "fit",
+        "2": "fit",
+        "7": "fit"
+      },
+      "target_fit_blocks": [],
+      "calibration_blocks": [
+        0,
+        3,
+        10
+      ],
+      "normal_test_blocks": [
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "thresholds": {
+        "ashrae_precision": 6196.03273050731,
+        "raw_lw": 1700.8045298370168,
+        "invariant_precision": 2160.7031412197175,
+        "conditional_poly1": 4741.609353530005,
+        "regime_static": 4872.219508285091,
+        "regime_global": 2845.3463786405264,
+        "regime_cluster": 2845.3463786405264,
+        "regime_load_global": 3554.2966791520616,
+        "regime_load_cluster": 3554.2966791520616,
+        "regime_thermo_cluster": 2441.597163280692,
+        "thermo_dynamic": 2036.5901130130217,
+        "mini_mahalanobis": 7096.1162109375,
+        "cov_fusion": 1621.181799609738,
+        "max_fusion": 7.118601158397027
+      },
+      "transition_cut": 3.6999969482421875,
+      "fusion_rank_correlation": [
+        [
+          1.0,
+          0.2836401348198082,
+          0.2041094114596837
+        ],
+        [
+          0.2836401348198082,
+          1.0,
+          0.41081151153746437
+        ],
+        [
+          0.2041094114596837,
+          0.41081151153746437,
+          1.0
+        ]
+      ]
+    },
+    {
+      "protocol": "hold40",
+      "seed": 4,
+      "source_assignment": {
+        "19": "test",
+        "20": "test",
+        "21": "test",
+        "22": "test",
+        "23": "test",
+        "24": "test",
+        "25": "test",
+        "26": "test",
+        "27": "test",
+        "28": "test",
+        "10": "reference",
+        "11": "calibration",
+        "12": "fit",
+        "18": "fit",
+        "16": "fit",
+        "17": "fit",
+        "13": "fit",
+        "14": "fit",
+        "15": "fit",
+        "0": "reference",
+        "7": "reference",
+        "9": "calibration",
+        "3": "calibration",
+        "5": "fit",
+        "8": "fit",
+        "1": "fit",
+        "6": "fit",
+        "4": "fit",
+        "2": "fit"
+      },
+      "target_fit_blocks": [],
+      "calibration_blocks": [
+        3,
+        9,
+        11
+      ],
+      "normal_test_blocks": [
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "thresholds": {
+        "ashrae_precision": 116.7933722022908,
+        "raw_lw": 353.5749136067852,
+        "invariant_precision": 220.6423846679592,
+        "conditional_poly1": 345.1317976464656,
+        "regime_static": 340.65478507109464,
+        "regime_global": 71.09185110401168,
+        "regime_cluster": 67.10099099135435,
+        "regime_load_global": 166.97963156992682,
+        "regime_load_cluster": 175.5195710509243,
+        "regime_thermo_cluster": 77.05299950518521,
+        "thermo_dynamic": 74.36365019587838,
+        "mini_mahalanobis": 13095.4677734375,
+        "cov_fusion": 266.67066703775845,
+        "max_fusion": 3.814189912162052
+      },
+      "transition_cut": 4.899999618530273,
+      "fusion_rank_correlation": [
+        [
+          0.9999999999999999,
+          0.49679842909587635,
+          0.6194826261418936
+        ],
+        [
+          0.49679842909587635,
+          0.9999999999999999,
+          0.5610859728506787
+        ],
+        [
+          0.6194826261418936,
+          0.5610859728506787,
+          0.9999999999999999
+        ]
+      ]
+    },
+    {
+      "protocol": "hold45",
+      "seed": 0,
+      "source_assignment": {
+        "9": "test",
+        "10": "test",
+        "11": "test",
+        "12": "test",
+        "13": "test",
+        "14": "test",
+        "15": "test",
+        "16": "test",
+        "17": "test",
+        "18": "test",
+        "23": "reference",
+        "25": "reference",
+        "21": "calibration",
+        "26": "calibration",
+        "22": "fit",
+        "24": "fit",
+        "28": "fit",
+        "19": "fit",
+        "27": "fit",
+        "20": "fit",
+        "2": "reference",
+        "8": "calibration",
+        "3": "fit",
+        "6": "fit",
+        "0": "fit",
+        "4": "fit",
+        "7": "fit",
+        "5": "fit",
+        "1": "fit"
+      },
+      "target_fit_blocks": [],
+      "calibration_blocks": [
+        8,
+        21,
+        26
+      ],
+      "normal_test_blocks": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "thresholds": {
+        "ashrae_precision": 173.64680643863426,
+        "raw_lw": 75.2358531753579,
+        "invariant_precision": 135.05570438452992,
+        "conditional_poly1": 290.0992973060314,
+        "regime_static": 294.71697062938904,
+        "regime_global": 263.9121429562829,
+        "regime_cluster": 263.9121429562829,
+        "regime_load_global": 410.8604310728663,
+        "regime_load_cluster": 410.8604310728663,
+        "regime_thermo_cluster": 549.278979748399,
+        "thermo_dynamic": 324.93336685172665,
+        "mini_mahalanobis": 1148.632568359375,
+        "cov_fusion": 871.2763111368886,
+        "max_fusion": 5.776152834317706
+      },
+      "transition_cut": 3.5,
+      "fusion_rank_correlation": [
+        [
+          0.9999999999999999,
+          0.360022577003709,
+          0.09167876149008224
+        ],
+        [
+          0.360022577003709,
+          0.9999999999999999,
+          0.20520883728430897
+        ],
+        [
+          0.09167876149008224,
+          0.20520883728430897,
+          0.9999999999999999
+        ]
+      ]
+    },
+    {
+      "protocol": "hold45",
+      "seed": 1,
+      "source_assignment": {
+        "9": "test",
+        "10": "test",
+        "11": "test",
+        "12": "test",
+        "13": "test",
+        "14": "test",
+        "15": "test",
+        "16": "test",
+        "17": "test",
+        "18": "test",
+        "27": "reference",
+        "23": "reference",
+        "26": "calibration",
+        "19": "calibration",
+        "20": "fit",
+        "21": "fit",
+        "24": "fit",
+        "28": "fit",
+        "25": "fit",
+        "22": "fit",
+        "1": "reference",
+        "0": "calibration",
+        "7": "fit",
+        "5": "fit",
+        "6": "fit",
+        "8": "fit",
+        "2": "fit",
+        "3": "fit",
+        "4": "fit"
+      },
+      "target_fit_blocks": [],
+      "calibration_blocks": [
+        0,
+        19,
+        26
+      ],
+      "normal_test_blocks": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "thresholds": {
+        "ashrae_precision": 6731.221255966134,
+        "raw_lw": 1686.3518286836388,
+        "invariant_precision": 6638.12388287023,
+        "conditional_poly1": 3642.6471533174094,
+        "regime_static": 3627.951205843905,
+        "regime_global": 1538.5945704535307,
+        "regime_cluster": 1513.8160619630726,
+        "regime_load_global": 2279.1845720883907,
+        "regime_load_cluster": 2279.1845720883907,
+        "regime_thermo_cluster": 4293.946292438369,
+        "thermo_dynamic": 2635.7361488512283,
+        "mini_mahalanobis": 16056.0517578125,
+        "cov_fusion": 2046.152834096186,
+        "max_fusion": 7.686132786492289
+      },
+      "transition_cut": 4.360002517700195,
+      "fusion_rank_correlation": [
+        [
+          0.9999999999999999,
+          0.04781486856958555,
+          0.41856152233510724
+        ],
+        [
+          0.04781486856958555,
+          0.9999999999999999,
+          -0.13272052894694406
+        ],
+        [
+          0.41856152233510724,
+          -0.13272052894694406,
+          0.9999999999999999
+        ]
+      ]
+    },
+    {
+      "protocol": "hold45",
+      "seed": 2,
+      "source_assignment": {
+        "9": "test",
+        "10": "test",
+        "11": "test",
+        "12": "test",
+        "13": "test",
+        "14": "test",
+        "15": "test",
+        "16": "test",
+        "17": "test",
+        "18": "test",
+        "21": "reference",
+        "19": "reference",
+        "26": "calibration",
+        "25": "calibration",
+        "28": "fit",
+        "24": "fit",
+        "22": "fit",
+        "23": "fit",
+        "27": "fit",
+        "20": "fit",
+        "4": "reference",
+        "8": "calibration",
+        "7": "fit",
+        "1": "fit",
+        "6": "fit",
+        "3": "fit",
+        "2": "fit",
+        "5": "fit",
+        "0": "fit"
+      },
+      "target_fit_blocks": [],
+      "calibration_blocks": [
+        8,
+        25,
+        26
+      ],
+      "normal_test_blocks": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "thresholds": {
+        "ashrae_precision": 137.16212315304006,
+        "raw_lw": 79.7378870712104,
+        "invariant_precision": 84.06267098670946,
+        "conditional_poly1": 676.5647191596357,
+        "regime_static": 590.8899195373076,
+        "regime_global": 437.0915734817978,
+        "regime_cluster": 466.7476500741002,
+        "regime_load_global": 610.2206388280932,
+        "regime_load_cluster": 577.9967887482587,
+        "regime_thermo_cluster": 355.8487934648871,
+        "thermo_dynamic": 196.60170900211747,
+        "mini_mahalanobis": 1415.42236328125,
+        "cov_fusion": 782.9691144990031,
+        "max_fusion": 5.272772830499619
+      },
+      "transition_cut": 3.360002040863037,
+      "fusion_rank_correlation": [
+        [
+          1.0,
+          0.006092818252527871,
+          0.09495722063780142
+        ],
+        [
+          0.006092818252527871,
+          1.0,
+          -0.0016204303863106041
+        ],
+        [
+          0.09495722063780142,
+          -0.0016204303863106041,
+          1.0
+        ]
+      ]
+    },
+    {
+      "protocol": "hold45",
+      "seed": 3,
+      "source_assignment": {
+        "9": "test",
+        "10": "test",
+        "11": "test",
+        "12": "test",
+        "13": "test",
+        "14": "test",
+        "15": "test",
+        "16": "test",
+        "17": "test",
+        "18": "test",
+        "28": "reference",
+        "25": "reference",
+        "19": "calibration",
+        "21": "calibration",
+        "20": "fit",
+        "23": "fit",
+        "26": "fit",
+        "24": "fit",
+        "22": "fit",
+        "27": "fit",
+        "5": "reference",
+        "4": "calibration",
+        "0": "fit",
+        "3": "fit",
+        "6": "fit",
+        "7": "fit",
+        "1": "fit",
+        "8": "fit",
+        "2": "fit"
+      },
+      "target_fit_blocks": [],
+      "calibration_blocks": [
+        4,
+        19,
+        21
+      ],
+      "normal_test_blocks": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "thresholds": {
+        "ashrae_precision": 120.30196264769832,
+        "raw_lw": 48.03195524927672,
+        "invariant_precision": 233.31919774147778,
+        "conditional_poly1": 125.35376779444992,
+        "regime_static": 123.05624919232466,
+        "regime_global": 118.2550407982197,
+        "regime_cluster": 120.78982825567468,
+        "regime_load_global": 140.06566665588062,
+        "regime_load_cluster": 136.8307756789576,
+        "regime_thermo_cluster": 408.80184248548295,
+        "thermo_dynamic": 657.7977480733691,
+        "mini_mahalanobis": 4018.125,
+        "cov_fusion": 1189.8506885061702,
+        "max_fusion": 6.273576695691896
+      },
+      "transition_cut": 5.0,
+      "fusion_rank_correlation": [
+        [
+          1.0,
+          0.807585568917669,
+          0.7269888991674375
+        ],
+        [
+          0.807585568917669,
+          1.0,
+          0.5600138760407031
+        ],
+        [
+          0.7269888991674375,
+          0.5600138760407031,
+          1.0
+        ]
+      ]
+    },
+    {
+      "protocol": "hold45",
+      "seed": 4,
+      "source_assignment": {
+        "9": "test",
+        "10": "test",
+        "11": "test",
+        "12": "test",
+        "13": "test",
+        "14": "test",
+        "15": "test",
+        "16": "test",
+        "17": "test",
+        "18": "test",
+        "20": "reference",
+        "19": "reference",
+        "26": "calibration",
+        "21": "calibration",
+        "28": "fit",
+        "27": "fit",
+        "25": "fit",
+        "23": "fit",
+        "22": "fit",
+        "24": "fit",
+        "0": "reference",
+        "3": "calibration",
+        "8": "fit",
+        "2": "fit",
+        "6": "fit",
+        "5": "fit",
+        "7": "fit",
+        "4": "fit",
+        "1": "fit"
+      },
+      "target_fit_blocks": [],
+      "calibration_blocks": [
+        3,
+        21,
+        26
+      ],
+      "normal_test_blocks": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "thresholds": {
+        "ashrae_precision": 14.269423352517835,
+        "raw_lw": 20.913398741761995,
+        "invariant_precision": 28.08133970890234,
+        "conditional_poly1": 250.32443677653316,
+        "regime_static": 262.86740248737254,
+        "regime_global": 159.83315071587464,
+        "regime_cluster": 145.34348036249068,
+        "regime_load_global": 113.86604906640791,
+        "regime_load_cluster": 106.09734298244793,
+        "regime_thermo_cluster": 110.88082502292315,
+        "thermo_dynamic": 66.30529835473082,
+        "mini_mahalanobis": 1558.4483642578125,
+        "cov_fusion": 325.3834463951288,
+        "max_fusion": 3.8986681646564967
+      },
+      "transition_cut": 5.6800007820129395,
+      "fusion_rank_correlation": [
+        [
+          1.0,
+          0.5477096546863989,
+          0.5360112755461592
+        ],
+        [
+          0.5477096546863989,
+          1.0,
+          0.561522198731501
+        ],
+        [
+          0.5360112755461592,
+          0.561522198731501,
+          1.0
+        ]
+      ]
+    },
+    {
+      "protocol": "hold50",
+      "seed": 0,
+      "source_assignment": {
+        "0": "test",
+        "1": "test",
+        "2": "test",
+        "3": "test",
+        "4": "test",
+        "5": "test",
+        "6": "test",
+        "7": "test",
+        "8": "test",
+        "9": "test",
+        "23": "reference",
+        "25": "reference",
+        "21": "calibration",
+        "26": "calibration",
+        "22": "fit",
+        "24": "fit",
+        "28": "fit",
+        "19": "fit",
+        "27": "fit",
+        "20": "fit",
+        "12": "reference",
+        "18": "calibration",
+        "13": "fit",
+        "16": "fit",
+        "10": "fit",
+        "14": "fit",
+        "17": "fit",
+        "15": "fit",
+        "11": "fit"
+      },
+      "target_fit_blocks": [],
+      "calibration_blocks": [
+        18,
+        21,
+        26
+      ],
+      "normal_test_blocks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "thresholds": {
+        "ashrae_precision": 76.17927446109218,
+        "raw_lw": 40.40003381346423,
+        "invariant_precision": 75.97664549940089,
+        "conditional_poly1": 259.49312795384674,
+        "regime_static": 296.0290315139742,
+        "regime_global": 152.89128104606533,
+        "regime_cluster": 152.89128104606533,
+        "regime_load_global": 213.53933950620512,
+        "regime_load_cluster": 213.53933950620512,
+        "regime_thermo_cluster": 169.0742627454275,
+        "thermo_dynamic": 127.97029030562692,
+        "mini_mahalanobis": 1283.4315185546875,
+        "cov_fusion": 511.30647683909615,
+        "max_fusion": 4.7474279006265965
+      },
+      "transition_cut": 2.5599992275238037,
+      "fusion_rank_correlation": [
+        [
+          0.9999999999999999,
+          0.3641348169650056,
+          0.2021448153523625
+        ],
+        [
+          0.3641348169650056,
+          0.9999999999999999,
+          0.33921948072891467
+        ],
+        [
+          0.2021448153523625,
+          0.33921948072891467,
+          0.9999999999999999
+        ]
+      ]
+    },
+    {
+      "protocol": "hold50_source_later",
+      "seed": 0,
+      "source_assignment": {
+        "0": "test",
+        "1": "test",
+        "2": "test",
+        "3": "test",
+        "4": "test",
+        "5": "test",
+        "6": "test",
+        "7": "test",
+        "8": "test",
+        "9": "test",
+        "23": "reference",
+        "25": "reference",
+        "21": "calibration",
+        "26": "calibration",
+        "22": "fit",
+        "24": "fit",
+        "28": "fit",
+        "19": "fit",
+        "27": "fit",
+        "20": "fit",
+        "12": "reference",
+        "18": "calibration",
+        "13": "fit",
+        "16": "fit",
+        "10": "fit",
+        "14": "fit",
+        "17": "fit",
+        "15": "fit",
+        "11": "fit"
+      },
+      "target_fit_blocks": [],
+      "calibration_blocks": [
+        18,
+        21,
+        26
+      ],
+      "normal_test_blocks": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "thresholds": {
+        "ashrae_precision": 76.17927446109218,
+        "raw_lw": 40.40003381346423,
+        "invariant_precision": 75.97664549940089,
+        "conditional_poly1": 259.49312795384674,
+        "regime_static": 296.0290315139742,
+        "regime_global": 152.89128104606533,
+        "regime_cluster": 152.89128104606533,
+        "regime_load_global": 213.53933950620512,
+        "regime_load_cluster": 213.53933950620512,
+        "regime_thermo_cluster": 169.0742627454275,
+        "thermo_dynamic": 127.97029030562692,
+        "mini_mahalanobis": 1283.4315185546875,
+        "cov_fusion": 511.30647683909615,
+        "max_fusion": 4.7474279006265965
+      },
+      "transition_cut": 2.5599992275238037,
+      "fusion_rank_correlation": [
+        [
+          0.9999999999999999,
+          0.3641348169650056,
+          0.2021448153523625
+        ],
+        [
+          0.3641348169650056,
+          0.9999999999999999,
+          0.33921948072891467
+        ],
+        [
+          0.2021448153523625,
+          0.33921948072891467,
+          0.9999999999999999
+        ]
+      ]
+    },
+    {
+      "protocol": "hold50_commissioned",
+      "seed": 0,
+      "source_assignment": {
+        "0": "test",
+        "1": "test",
+        "2": "test",
+        "3": "test",
+        "4": "test",
+        "5": "test",
+        "6": "test",
+        "7": "test",
+        "8": "test",
+        "9": "test",
+        "23": "reference",
+        "25": "reference",
+        "21": "calibration",
+        "26": "calibration",
+        "22": "fit",
+        "24": "fit",
+        "28": "fit",
+        "19": "fit",
+        "27": "fit",
+        "20": "fit",
+        "12": "reference",
+        "18": "calibration",
+        "13": "fit",
+        "16": "fit",
+        "10": "fit",
+        "14": "fit",
+        "17": "fit",
+        "15": "fit",
+        "11": "fit"
+      },
+      "target_fit_blocks": [],
+      "calibration_blocks": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "normal_test_blocks": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "thresholds": {
+        "ashrae_precision": 5836.6279759327435,
+        "raw_lw": 1908.3945627116586,
+        "invariant_precision": 3135.8729653619425,
+        "conditional_poly1": 7822.747508781002,
+        "regime_static": 8648.19250102856,
+        "regime_global": 4188.244478493128,
+        "regime_cluster": 4451.609809901326,
+        "regime_load_global": 5621.656864143444,
+        "regime_load_cluster": 6060.528738256618,
+        "regime_thermo_cluster": 3449.3810877696505,
+        "thermo_dynamic": 2594.273732853514,
+        "mini_mahalanobis": 67582.109375,
+        "cov_fusion": 1595.175786265299,
+        "max_fusion": 7.77046925022
+      },
+      "transition_cut": 2.5599992275238037,
+      "fusion_rank_correlation": [
+        [
+          0.9999999999999999,
+          0.3641348169650056,
+          0.2021448153523625
+        ],
+        [
+          0.3641348169650056,
+          0.9999999999999999,
+          0.33921948072891467
+        ],
+        [
+          0.2021448153523625,
+          0.33921948072891467,
+          0.9999999999999999
+        ]
+      ]
+    },
+    {
+      "protocol": "hold50_commissioned_refit",
+      "seed": 0,
+      "source_assignment": {
+        "0": "test",
+        "1": "test",
+        "2": "test",
+        "3": "test",
+        "4": "test",
+        "5": "test",
+        "6": "test",
+        "7": "test",
+        "8": "test",
+        "9": "test",
+        "23": "reference",
+        "25": "reference",
+        "21": "calibration",
+        "26": "calibration",
+        "22": "fit",
+        "24": "fit",
+        "28": "fit",
+        "19": "fit",
+        "27": "fit",
+        "20": "fit",
+        "12": "reference",
+        "18": "calibration",
+        "13": "fit",
+        "16": "fit",
+        "10": "fit",
+        "14": "fit",
+        "17": "fit",
+        "15": "fit",
+        "11": "fit"
+      },
+      "target_fit_blocks": [
+        0,
+        1,
+        2
+      ],
+      "calibration_blocks": [
+        3,
+        4
+      ],
+      "normal_test_blocks": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "thresholds": {
+        "ashrae_precision": 98.42903481936946,
+        "raw_lw": 51.83668952466485,
+        "invariant_precision": 105.54925478716065,
+        "conditional_poly1": 225.95413249179435,
+        "regime_static": 272.4806120548952,
+        "regime_global": 237.51139876547123,
+        "regime_cluster": 237.51139876547123,
+        "regime_load_global": 286.10025363706455,
+        "regime_load_cluster": 329.0265266111229,
+        "regime_thermo_cluster": 723.9961015521081,
+        "regime_global_target_refit": 41.227606416126704,
+        "regime_load_global_target_refit": 45.21452232586491,
+        "regime_thermo_cluster_target_refit": 36.748879756143054,
+        "thermo_dynamic": 457.1211612871505,
+        "mini_mahalanobis": 14606.10546875,
+        "cov_fusion": 771.7143455346916,
+        "max_fusion": 6.031030981783057
+      },
+      "transition_cut": 2.5599992275238037,
+      "fusion_rank_correlation": [
+        [
+          0.9999999999999999,
+          0.3641348169650056,
+          0.2021448153523625
+        ],
+        [
+          0.3641348169650056,
+          0.9999999999999999,
+          0.33921948072891467
+        ],
+        [
+          0.2021448153523625,
+          0.33921948072891467,
+          0.9999999999999999
+        ]
+      ]
+    },
+    {
+      "protocol": "hold50",
+      "seed": 1,
+      "source_assignment": {
+        "0": "test",
+        "1": "test",
+        "2": "test",
+        "3": "test",
+        "4": "test",
+        "5": "test",
+        "6": "test",
+        "7": "test",
+        "8": "test",
+        "9": "test",
+        "27": "reference",
+        "23": "reference",
+        "26": "calibration",
+        "19": "calibration",
+        "20": "fit",
+        "21": "fit",
+        "24": "fit",
+        "28": "fit",
+        "25": "fit",
+        "22": "fit",
+        "11": "reference",
+        "10": "calibration",
+        "17": "fit",
+        "15": "fit",
+        "16": "fit",
+        "18": "fit",
+        "12": "fit",
+        "13": "fit",
+        "14": "fit"
+      },
+      "target_fit_blocks": [],
+      "calibration_blocks": [
+        10,
+        19,
+        26
+      ],
+      "normal_test_blocks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "thresholds": {
+        "ashrae_precision": 173.50546505157095,
+        "raw_lw": 63.491354364509384,
+        "invariant_precision": 224.61074802816825,
+        "conditional_poly1": 446.3248533910411,
+        "regime_static": 434.43175426505235,
+        "regime_global": 441.9405748079867,
+        "regime_cluster": 561.1841156844614,
+        "regime_load_global": 621.6846316612875,
+        "regime_load_cluster": 621.6846316612875,
+        "regime_thermo_cluster": 1351.0990991307665,
+        "thermo_dynamic": 859.1785203236607,
+        "mini_mahalanobis": 2972.885986328125,
+        "cov_fusion": 1107.0519736310773,
+        "max_fusion": 6.345392105224113
+      },
+      "transition_cut": 4.280001163482666,
+      "fusion_rank_correlation": [
+        [
+          0.9999999999999999,
+          -0.18940493468795355,
+          -0.5673278503467183
+        ],
+        [
+          -0.18940493468795355,
+          0.9999999999999999,
+          0.4123528463151105
+        ],
+        [
+          -0.5673278503467183,
+          0.4123528463151105,
+          0.9999999999999999
+        ]
+      ]
+    },
+    {
+      "protocol": "hold50_source_later",
+      "seed": 1,
+      "source_assignment": {
+        "0": "test",
+        "1": "test",
+        "2": "test",
+        "3": "test",
+        "4": "test",
+        "5": "test",
+        "6": "test",
+        "7": "test",
+        "8": "test",
+        "9": "test",
+        "27": "reference",
+        "23": "reference",
+        "26": "calibration",
+        "19": "calibration",
+        "20": "fit",
+        "21": "fit",
+        "24": "fit",
+        "28": "fit",
+        "25": "fit",
+        "22": "fit",
+        "11": "reference",
+        "10": "calibration",
+        "17": "fit",
+        "15": "fit",
+        "16": "fit",
+        "18": "fit",
+        "12": "fit",
+        "13": "fit",
+        "14": "fit"
+      },
+      "target_fit_blocks": [],
+      "calibration_blocks": [
+        10,
+        19,
+        26
+      ],
+      "normal_test_blocks": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "thresholds": {
+        "ashrae_precision": 173.50546505157095,
+        "raw_lw": 63.491354364509384,
+        "invariant_precision": 224.61074802816825,
+        "conditional_poly1": 446.3248533910411,
+        "regime_static": 434.43175426505235,
+        "regime_global": 441.9405748079867,
+        "regime_cluster": 561.1841156844614,
+        "regime_load_global": 621.6846316612875,
+        "regime_load_cluster": 621.6846316612875,
+        "regime_thermo_cluster": 1351.0990991307665,
+        "thermo_dynamic": 859.1785203236607,
+        "mini_mahalanobis": 2972.885986328125,
+        "cov_fusion": 1107.0519736310773,
+        "max_fusion": 6.345392105224113
+      },
+      "transition_cut": 4.280001163482666,
+      "fusion_rank_correlation": [
+        [
+          0.9999999999999999,
+          -0.18940493468795355,
+          -0.5673278503467183
+        ],
+        [
+          -0.18940493468795355,
+          0.9999999999999999,
+          0.4123528463151105
+        ],
+        [
+          -0.5673278503467183,
+          0.4123528463151105,
+          0.9999999999999999
+        ]
+      ]
+    },
+    {
+      "protocol": "hold50_commissioned",
+      "seed": 1,
+      "source_assignment": {
+        "0": "test",
+        "1": "test",
+        "2": "test",
+        "3": "test",
+        "4": "test",
+        "5": "test",
+        "6": "test",
+        "7": "test",
+        "8": "test",
+        "9": "test",
+        "27": "reference",
+        "23": "reference",
+        "26": "calibration",
+        "19": "calibration",
+        "20": "fit",
+        "21": "fit",
+        "24": "fit",
+        "28": "fit",
+        "25": "fit",
+        "22": "fit",
+        "11": "reference",
+        "10": "calibration",
+        "17": "fit",
+        "15": "fit",
+        "16": "fit",
+        "18": "fit",
+        "12": "fit",
+        "13": "fit",
+        "14": "fit"
+      },
+      "target_fit_blocks": [],
+      "calibration_blocks": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "normal_test_blocks": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "thresholds": {
+        "ashrae_precision": 5217.462936778776,
+        "raw_lw": 1774.6717787788016,
+        "invariant_precision": 3319.100725075161,
+        "conditional_poly1": 18644.884302815888,
+        "regime_static": 18575.690497096024,
+        "regime_global": 10152.466411510139,
+        "regime_cluster": 12713.242537529833,
+        "regime_load_global": 10991.117949716745,
+        "regime_load_cluster": 11240.6355694854,
+        "regime_thermo_cluster": 4051.4138973461686,
+        "thermo_dynamic": 4170.867041791745,
+        "mini_mahalanobis": 14403.6494140625,
+        "cov_fusion": 2506.326809654734,
+        "max_fusion": 7.926477619367502
+      },
+      "transition_cut": 4.280001163482666,
+      "fusion_rank_correlation": [
+        [
+          0.9999999999999999,
+          -0.18940493468795355,
+          -0.5673278503467183
+        ],
+        [
+          -0.18940493468795355,
+          0.9999999999999999,
+          0.4123528463151105
+        ],
+        [
+          -0.5673278503467183,
+          0.4123528463151105,
+          0.9999999999999999
+        ]
+      ]
+    },
+    {
+      "protocol": "hold50_commissioned_refit",
+      "seed": 1,
+      "source_assignment": {
+        "0": "test",
+        "1": "test",
+        "2": "test",
+        "3": "test",
+        "4": "test",
+        "5": "test",
+        "6": "test",
+        "7": "test",
+        "8": "test",
+        "9": "test",
+        "27": "reference",
+        "23": "reference",
+        "26": "calibration",
+        "19": "calibration",
+        "20": "fit",
+        "21": "fit",
+        "24": "fit",
+        "28": "fit",
+        "25": "fit",
+        "22": "fit",
+        "11": "reference",
+        "10": "calibration",
+        "17": "fit",
+        "15": "fit",
+        "16": "fit",
+        "18": "fit",
+        "12": "fit",
+        "13": "fit",
+        "14": "fit"
+      },
+      "target_fit_blocks": [
+        0,
+        1,
+        2
+      ],
+      "calibration_blocks": [
+        3,
+        4
+      ],
+      "normal_test_blocks": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "thresholds": {
+        "ashrae_precision": 81.23785247977273,
+        "raw_lw": 37.25506912592072,
+        "invariant_precision": 92.9558247939027,
+        "conditional_poly1": 615.6201772524407,
+        "regime_static": 549.8043891212278,
+        "regime_global": 284.6753432053114,
+        "regime_cluster": 358.19266904152784,
+        "regime_load_global": 308.2616897206105,
+        "regime_load_cluster": 383.6567706575869,
+        "regime_thermo_cluster": 866.9661025124084,
+        "regime_global_target_refit": 34.77504193224786,
+        "regime_load_global_target_refit": 45.202043349921766,
+        "regime_thermo_cluster_target_refit": 32.2152002287368,
+        "thermo_dynamic": 282.8636878839659,
+        "mini_mahalanobis": 5839.7119140625,
+        "cov_fusion": 727.2850008033757,
+        "max_fusion": 5.231338424265689
+      },
+      "transition_cut": 4.280001163482666,
+      "fusion_rank_correlation": [
+        [
+          0.9999999999999999,
+          -0.18940493468795355,
+          -0.5673278503467183
+        ],
+        [
+          -0.18940493468795355,
+          0.9999999999999999,
+          0.4123528463151105
+        ],
+        [
+          -0.5673278503467183,
+          0.4123528463151105,
+          0.9999999999999999
+        ]
+      ]
+    },
+    {
+      "protocol": "hold50",
+      "seed": 2,
+      "source_assignment": {
+        "0": "test",
+        "1": "test",
+        "2": "test",
+        "3": "test",
+        "4": "test",
+        "5": "test",
+        "6": "test",
+        "7": "test",
+        "8": "test",
+        "9": "test",
+        "21": "reference",
+        "19": "reference",
+        "26": "calibration",
+        "25": "calibration",
+        "28": "fit",
+        "24": "fit",
+        "22": "fit",
+        "23": "fit",
+        "27": "fit",
+        "20": "fit",
+        "14": "reference",
+        "18": "calibration",
+        "17": "fit",
+        "11": "fit",
+        "16": "fit",
+        "13": "fit",
+        "12": "fit",
+        "15": "fit",
+        "10": "fit"
+      },
+      "target_fit_blocks": [],
+      "calibration_blocks": [
+        18,
+        25,
+        26
+      ],
+      "normal_test_blocks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "thresholds": {
+        "ashrae_precision": 81.98793957444366,
+        "raw_lw": 44.13902994296824,
+        "invariant_precision": 78.94287581090657,
+        "conditional_poly1": 562.4639233907219,
+        "regime_static": 605.5297093181811,
+        "regime_global": 396.8230527863635,
+        "regime_cluster": 501.1332150234081,
+        "regime_load_global": 286.6397253866897,
+        "regime_load_cluster": 258.440228680312,
+        "regime_thermo_cluster": 546.5661871000101,
+        "thermo_dynamic": 182.77828673060841,
+        "mini_mahalanobis": 4157.0224609375,
+        "cov_fusion": 531.8087075349657,
+        "max_fusion": 4.795461287976082
+      },
+      "transition_cut": 2.4000015258789062,
+      "fusion_rank_correlation": [
+        [
+          1.0,
+          0.4153487166191341,
+          -0.10344827586206898
+        ],
+        [
+          0.4153487166191341,
+          1.0,
+          -0.005768732175265751
+        ],
+        [
+          -0.10344827586206898,
+          -0.005768732175265751,
+          1.0
+        ]
+      ]
+    },
+    {
+      "protocol": "hold50_source_later",
+      "seed": 2,
+      "source_assignment": {
+        "0": "test",
+        "1": "test",
+        "2": "test",
+        "3": "test",
+        "4": "test",
+        "5": "test",
+        "6": "test",
+        "7": "test",
+        "8": "test",
+        "9": "test",
+        "21": "reference",
+        "19": "reference",
+        "26": "calibration",
+        "25": "calibration",
+        "28": "fit",
+        "24": "fit",
+        "22": "fit",
+        "23": "fit",
+        "27": "fit",
+        "20": "fit",
+        "14": "reference",
+        "18": "calibration",
+        "17": "fit",
+        "11": "fit",
+        "16": "fit",
+        "13": "fit",
+        "12": "fit",
+        "15": "fit",
+        "10": "fit"
+      },
+      "target_fit_blocks": [],
+      "calibration_blocks": [
+        18,
+        25,
+        26
+      ],
+      "normal_test_blocks": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "thresholds": {
+        "ashrae_precision": 81.98793957444366,
+        "raw_lw": 44.13902994296824,
+        "invariant_precision": 78.94287581090657,
+        "conditional_poly1": 562.4639233907219,
+        "regime_static": 605.5297093181811,
+        "regime_global": 396.8230527863635,
+        "regime_cluster": 501.1332150234081,
+        "regime_load_global": 286.6397253866897,
+        "regime_load_cluster": 258.440228680312,
+        "regime_thermo_cluster": 546.5661871000101,
+        "thermo_dynamic": 182.77828673060841,
+        "mini_mahalanobis": 4157.0224609375,
+        "cov_fusion": 531.8087075349657,
+        "max_fusion": 4.795461287976082
+      },
+      "transition_cut": 2.4000015258789062,
+      "fusion_rank_correlation": [
+        [
+          1.0,
+          0.4153487166191341,
+          -0.10344827586206898
+        ],
+        [
+          0.4153487166191341,
+          1.0,
+          -0.005768732175265751
+        ],
+        [
+          -0.10344827586206898,
+          -0.005768732175265751,
+          1.0
+        ]
+      ]
+    },
+    {
+      "protocol": "hold50_commissioned",
+      "seed": 2,
+      "source_assignment": {
+        "0": "test",
+        "1": "test",
+        "2": "test",
+        "3": "test",
+        "4": "test",
+        "5": "test",
+        "6": "test",
+        "7": "test",
+        "8": "test",
+        "9": "test",
+        "21": "reference",
+        "19": "reference",
+        "26": "calibration",
+        "25": "calibration",
+        "28": "fit",
+        "24": "fit",
+        "22": "fit",
+        "23": "fit",
+        "27": "fit",
+        "20": "fit",
+        "14": "reference",
+        "18": "calibration",
+        "17": "fit",
+        "11": "fit",
+        "16": "fit",
+        "13": "fit",
+        "12": "fit",
+        "15": "fit",
+        "10": "fit"
+      },
+      "target_fit_blocks": [],
+      "calibration_blocks": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "normal_test_blocks": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "thresholds": {
+        "ashrae_precision": 5049.005527293084,
+        "raw_lw": 1979.3540876691086,
+        "invariant_precision": 3012.718244080432,
+        "conditional_poly1": 8798.884571544108,
+        "regime_static": 8960.426152351381,
+        "regime_global": 4755.741729424211,
+        "regime_cluster": 4755.741729424211,
+        "regime_load_global": 6470.255773448063,
+        "regime_load_cluster": 6470.255773448063,
+        "regime_thermo_cluster": 2084.013336453053,
+        "thermo_dynamic": 2432.6785909692253,
+        "mini_mahalanobis": 102528.46875,
+        "cov_fusion": 1941.3457190985803,
+        "max_fusion": 7.39141605669045
+      },
+      "transition_cut": 2.4000015258789062,
+      "fusion_rank_correlation": [
+        [
+          1.0,
+          0.4153487166191341,
+          -0.10344827586206898
+        ],
+        [
+          0.4153487166191341,
+          1.0,
+          -0.005768732175265751
+        ],
+        [
+          -0.10344827586206898,
+          -0.005768732175265751,
+          1.0
+        ]
+      ]
+    },
+    {
+      "protocol": "hold50_commissioned_refit",
+      "seed": 2,
+      "source_assignment": {
+        "0": "test",
+        "1": "test",
+        "2": "test",
+        "3": "test",
+        "4": "test",
+        "5": "test",
+        "6": "test",
+        "7": "test",
+        "8": "test",
+        "9": "test",
+        "21": "reference",
+        "19": "reference",
+        "26": "calibration",
+        "25": "calibration",
+        "28": "fit",
+        "24": "fit",
+        "22": "fit",
+        "23": "fit",
+        "27": "fit",
+        "20": "fit",
+        "14": "reference",
+        "18": "calibration",
+        "17": "fit",
+        "11": "fit",
+        "16": "fit",
+        "13": "fit",
+        "12": "fit",
+        "15": "fit",
+        "10": "fit"
+      },
+      "target_fit_blocks": [
+        0,
+        1,
+        2
+      ],
+      "calibration_blocks": [
+        3,
+        4
+      ],
+      "normal_test_blocks": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "thresholds": {
+        "ashrae_precision": 86.11060707623264,
+        "raw_lw": 52.37758625702879,
+        "invariant_precision": 118.47831940221079,
+        "conditional_poly1": 461.0158029170795,
+        "regime_static": 477.05670539134206,
+        "regime_global": 326.95098915175413,
+        "regime_cluster": 431.582082691721,
+        "regime_load_global": 559.8186261904254,
+        "regime_load_cluster": 559.8186261904254,
+        "regime_thermo_cluster": 559.865386378798,
+        "regime_global_target_refit": 40.71589039439445,
+        "regime_load_global_target_refit": 36.43391278623499,
+        "regime_thermo_cluster_target_refit": 27.16806073305483,
+        "thermo_dynamic": 292.73042835186715,
+        "mini_mahalanobis": 6147.1630859375,
+        "cov_fusion": 686.4131271205581,
+        "max_fusion": 5.269484278531545
+      },
+      "transition_cut": 2.4000015258789062,
+      "fusion_rank_correlation": [
+        [
+          1.0,
+          0.4153487166191341,
+          -0.10344827586206898
+        ],
+        [
+          0.4153487166191341,
+          1.0,
+          -0.005768732175265751
+        ],
+        [
+          -0.10344827586206898,
+          -0.005768732175265751,
+          1.0
+        ]
+      ]
+    },
+    {
+      "protocol": "hold50",
+      "seed": 3,
+      "source_assignment": {
+        "0": "test",
+        "1": "test",
+        "2": "test",
+        "3": "test",
+        "4": "test",
+        "5": "test",
+        "6": "test",
+        "7": "test",
+        "8": "test",
+        "9": "test",
+        "28": "reference",
+        "25": "reference",
+        "19": "calibration",
+        "21": "calibration",
+        "20": "fit",
+        "23": "fit",
+        "26": "fit",
+        "24": "fit",
+        "22": "fit",
+        "27": "fit",
+        "15": "reference",
+        "14": "calibration",
+        "10": "fit",
+        "13": "fit",
+        "16": "fit",
+        "17": "fit",
+        "11": "fit",
+        "18": "fit",
+        "12": "fit"
+      },
+      "target_fit_blocks": [],
+      "calibration_blocks": [
+        14,
+        19,
+        21
+      ],
+      "normal_test_blocks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "thresholds": {
+        "ashrae_precision": 58.50887859233366,
+        "raw_lw": 36.665436138477844,
+        "invariant_precision": 123.76688126142474,
+        "conditional_poly1": 245.20166519383693,
+        "regime_static": 256.174785152332,
+        "regime_global": 171.48802188345468,
+        "regime_cluster": 168.58313080750932,
+        "regime_load_global": 217.8872001620326,
+        "regime_load_cluster": 217.8872001620326,
+        "regime_thermo_cluster": 594.3650144317052,
+        "thermo_dynamic": 1040.8965933941067,
+        "mini_mahalanobis": 3337.681884765625,
+        "cov_fusion": 1529.075181242267,
+        "max_fusion": 6.714732457911214
+      },
+      "transition_cut": 4.099998474121094,
+      "fusion_rank_correlation": [
+        [
+          1.0,
+          0.5977104532839963,
+          0.696808510638298
+        ],
+        [
+          0.5977104532839963,
+          1.0,
+          0.29359389454209067
+        ],
+        [
+          0.696808510638298,
+          0.29359389454209067,
+          1.0
+        ]
+      ]
+    },
+    {
+      "protocol": "hold50_source_later",
+      "seed": 3,
+      "source_assignment": {
+        "0": "test",
+        "1": "test",
+        "2": "test",
+        "3": "test",
+        "4": "test",
+        "5": "test",
+        "6": "test",
+        "7": "test",
+        "8": "test",
+        "9": "test",
+        "28": "reference",
+        "25": "reference",
+        "19": "calibration",
+        "21": "calibration",
+        "20": "fit",
+        "23": "fit",
+        "26": "fit",
+        "24": "fit",
+        "22": "fit",
+        "27": "fit",
+        "15": "reference",
+        "14": "calibration",
+        "10": "fit",
+        "13": "fit",
+        "16": "fit",
+        "17": "fit",
+        "11": "fit",
+        "18": "fit",
+        "12": "fit"
+      },
+      "target_fit_blocks": [],
+      "calibration_blocks": [
+        14,
+        19,
+        21
+      ],
+      "normal_test_blocks": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "thresholds": {
+        "ashrae_precision": 58.50887859233366,
+        "raw_lw": 36.665436138477844,
+        "invariant_precision": 123.76688126142474,
+        "conditional_poly1": 245.20166519383693,
+        "regime_static": 256.174785152332,
+        "regime_global": 171.48802188345468,
+        "regime_cluster": 168.58313080750932,
+        "regime_load_global": 217.8872001620326,
+        "regime_load_cluster": 217.8872001620326,
+        "regime_thermo_cluster": 594.3650144317052,
+        "thermo_dynamic": 1040.8965933941067,
+        "mini_mahalanobis": 3337.681884765625,
+        "cov_fusion": 1529.075181242267,
+        "max_fusion": 6.714732457911214
+      },
+      "transition_cut": 4.099998474121094,
+      "fusion_rank_correlation": [
+        [
+          1.0,
+          0.5977104532839963,
+          0.696808510638298
+        ],
+        [
+          0.5977104532839963,
+          1.0,
+          0.29359389454209067
+        ],
+        [
+          0.696808510638298,
+          0.29359389454209067,
+          1.0
+        ]
+      ]
+    },
+    {
+      "protocol": "hold50_commissioned",
+      "seed": 3,
+      "source_assignment": {
+        "0": "test",
+        "1": "test",
+        "2": "test",
+        "3": "test",
+        "4": "test",
+        "5": "test",
+        "6": "test",
+        "7": "test",
+        "8": "test",
+        "9": "test",
+        "28": "reference",
+        "25": "reference",
+        "19": "calibration",
+        "21": "calibration",
+        "20": "fit",
+        "23": "fit",
+        "26": "fit",
+        "24": "fit",
+        "22": "fit",
+        "27": "fit",
+        "15": "reference",
+        "14": "calibration",
+        "10": "fit",
+        "13": "fit",
+        "16": "fit",
+        "17": "fit",
+        "11": "fit",
+        "18": "fit",
+        "12": "fit"
+      },
+      "target_fit_blocks": [],
+      "calibration_blocks": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "normal_test_blocks": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "thresholds": {
+        "ashrae_precision": 6601.362170798145,
+        "raw_lw": 1979.8135418184545,
+        "invariant_precision": 3475.2484494880873,
+        "conditional_poly1": 3027.1380754341517,
+        "regime_static": 3248.887366154485,
+        "regime_global": 1543.5859076829092,
+        "regime_cluster": 1585.7441779057444,
+        "regime_load_global": 1810.1439075702197,
+        "regime_load_cluster": 1810.1439075702197,
+        "regime_thermo_cluster": 1449.330629907918,
+        "thermo_dynamic": 2231.7163360807845,
+        "mini_mahalanobis": 28744.234375,
+        "cov_fusion": 1624.2484055280675,
+        "max_fusion": 7.478069162801277
+      },
+      "transition_cut": 4.099998474121094,
+      "fusion_rank_correlation": [
+        [
+          1.0,
+          0.5977104532839963,
+          0.696808510638298
+        ],
+        [
+          0.5977104532839963,
+          1.0,
+          0.29359389454209067
+        ],
+        [
+          0.696808510638298,
+          0.29359389454209067,
+          1.0
+        ]
+      ]
+    },
+    {
+      "protocol": "hold50_commissioned_refit",
+      "seed": 3,
+      "source_assignment": {
+        "0": "test",
+        "1": "test",
+        "2": "test",
+        "3": "test",
+        "4": "test",
+        "5": "test",
+        "6": "test",
+        "7": "test",
+        "8": "test",
+        "9": "test",
+        "28": "reference",
+        "25": "reference",
+        "19": "calibration",
+        "21": "calibration",
+        "20": "fit",
+        "23": "fit",
+        "26": "fit",
+        "24": "fit",
+        "22": "fit",
+        "27": "fit",
+        "15": "reference",
+        "14": "calibration",
+        "10": "fit",
+        "13": "fit",
+        "16": "fit",
+        "17": "fit",
+        "11": "fit",
+        "18": "fit",
+        "12": "fit"
+      },
+      "target_fit_blocks": [
+        0,
+        1,
+        2
+      ],
+      "calibration_blocks": [
+        3,
+        4
+      ],
+      "normal_test_blocks": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "thresholds": {
+        "ashrae_precision": 90.42846576966275,
+        "raw_lw": 50.95829320905813,
+        "invariant_precision": 102.27389290983741,
+        "conditional_poly1": 240.45989664981892,
+        "regime_static": 206.2806718302138,
+        "regime_global": 214.65061194001404,
+        "regime_cluster": 214.65061194001404,
+        "regime_load_global": 273.55153610285015,
+        "regime_load_cluster": 325.54756694493733,
+        "regime_thermo_cluster": 278.3297436030641,
+        "regime_global_target_refit": 36.666391430842204,
+        "regime_load_global_target_refit": 46.744487181089156,
+        "regime_thermo_cluster_target_refit": 30.326367805659945,
+        "thermo_dynamic": 221.91730225999672,
+        "mini_mahalanobis": 18811.7734375,
+        "cov_fusion": 785.5063577043659,
+        "max_fusion": 5.1647047728240745
+      },
+      "transition_cut": 4.099998474121094,
+      "fusion_rank_correlation": [
+        [
+          1.0,
+          0.5977104532839963,
+          0.696808510638298
+        ],
+        [
+          0.5977104532839963,
+          1.0,
+          0.29359389454209067
+        ],
+        [
+          0.696808510638298,
+          0.29359389454209067,
+          1.0
+        ]
+      ]
+    },
+    {
+      "protocol": "hold50",
+      "seed": 4,
+      "source_assignment": {
+        "0": "test",
+        "1": "test",
+        "2": "test",
+        "3": "test",
+        "4": "test",
+        "5": "test",
+        "6": "test",
+        "7": "test",
+        "8": "test",
+        "9": "test",
+        "20": "reference",
+        "19": "reference",
+        "26": "calibration",
+        "21": "calibration",
+        "28": "fit",
+        "27": "fit",
+        "25": "fit",
+        "23": "fit",
+        "22": "fit",
+        "24": "fit",
+        "10": "reference",
+        "13": "calibration",
+        "18": "fit",
+        "12": "fit",
+        "16": "fit",
+        "15": "fit",
+        "17": "fit",
+        "14": "fit",
+        "11": "fit"
+      },
+      "target_fit_blocks": [],
+      "calibration_blocks": [
+        13,
+        21,
+        26
+      ],
+      "normal_test_blocks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "thresholds": {
+        "ashrae_precision": 27.82548311591586,
+        "raw_lw": 27.18975191928153,
+        "invariant_precision": 22.770565342930716,
+        "conditional_poly1": 445.5803568183008,
+        "regime_static": 487.4750003840353,
+        "regime_global": 294.4068848977137,
+        "regime_cluster": 294.4068848977137,
+        "regime_load_global": 170.49856266828664,
+        "regime_load_cluster": 163.3853210118895,
+        "regime_thermo_cluster": 207.2616201850031,
+        "thermo_dynamic": 346.0508446368419,
+        "mini_mahalanobis": 2196.64111328125,
+        "cov_fusion": 733.1615388474495,
+        "max_fusion": 5.408596098325162
+      },
+      "transition_cut": 3.5,
+      "fusion_rank_correlation": [
+        [
+          0.9999999999999999,
+          -0.18816326530612243,
+          -0.3765306122448979
+        ],
+        [
+          -0.18816326530612243,
+          0.9999999999999999,
+          0.058469387755102034
+        ],
+        [
+          -0.3765306122448979,
+          0.058469387755102034,
+          0.9999999999999999
+        ]
+      ]
+    },
+    {
+      "protocol": "hold50_source_later",
+      "seed": 4,
+      "source_assignment": {
+        "0": "test",
+        "1": "test",
+        "2": "test",
+        "3": "test",
+        "4": "test",
+        "5": "test",
+        "6": "test",
+        "7": "test",
+        "8": "test",
+        "9": "test",
+        "20": "reference",
+        "19": "reference",
+        "26": "calibration",
+        "21": "calibration",
+        "28": "fit",
+        "27": "fit",
+        "25": "fit",
+        "23": "fit",
+        "22": "fit",
+        "24": "fit",
+        "10": "reference",
+        "13": "calibration",
+        "18": "fit",
+        "12": "fit",
+        "16": "fit",
+        "15": "fit",
+        "17": "fit",
+        "14": "fit",
+        "11": "fit"
+      },
+      "target_fit_blocks": [],
+      "calibration_blocks": [
+        13,
+        21,
+        26
+      ],
+      "normal_test_blocks": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "thresholds": {
+        "ashrae_precision": 27.82548311591586,
+        "raw_lw": 27.18975191928153,
+        "invariant_precision": 22.770565342930716,
+        "conditional_poly1": 445.5803568183008,
+        "regime_static": 487.4750003840353,
+        "regime_global": 294.4068848977137,
+        "regime_cluster": 294.4068848977137,
+        "regime_load_global": 170.49856266828664,
+        "regime_load_cluster": 163.3853210118895,
+        "regime_thermo_cluster": 207.2616201850031,
+        "thermo_dynamic": 346.0508446368419,
+        "mini_mahalanobis": 2196.64111328125,
+        "cov_fusion": 733.1615388474495,
+        "max_fusion": 5.408596098325162
+      },
+      "transition_cut": 3.5,
+      "fusion_rank_correlation": [
+        [
+          0.9999999999999999,
+          -0.18816326530612243,
+          -0.3765306122448979
+        ],
+        [
+          -0.18816326530612243,
+          0.9999999999999999,
+          0.058469387755102034
+        ],
+        [
+          -0.3765306122448979,
+          0.058469387755102034,
+          0.9999999999999999
+        ]
+      ]
+    },
+    {
+      "protocol": "hold50_commissioned",
+      "seed": 4,
+      "source_assignment": {
+        "0": "test",
+        "1": "test",
+        "2": "test",
+        "3": "test",
+        "4": "test",
+        "5": "test",
+        "6": "test",
+        "7": "test",
+        "8": "test",
+        "9": "test",
+        "20": "reference",
+        "19": "reference",
+        "26": "calibration",
+        "21": "calibration",
+        "28": "fit",
+        "27": "fit",
+        "25": "fit",
+        "23": "fit",
+        "22": "fit",
+        "24": "fit",
+        "10": "reference",
+        "13": "calibration",
+        "18": "fit",
+        "12": "fit",
+        "16": "fit",
+        "15": "fit",
+        "17": "fit",
+        "14": "fit",
+        "11": "fit"
+      },
+      "target_fit_blocks": [],
+      "calibration_blocks": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "normal_test_blocks": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "thresholds": {
+        "ashrae_precision": 1905.7203603319308,
+        "raw_lw": 1954.7350587254018,
+        "invariant_precision": 840.5049543675653,
+        "conditional_poly1": 8187.551374106348,
+        "regime_static": 8227.90658018659,
+        "regime_global": 3817.020457136631,
+        "regime_cluster": 4141.722533125505,
+        "regime_load_global": 3225.186582581269,
+        "regime_load_cluster": 3141.6937504622147,
+        "regime_thermo_cluster": 1818.4316426949401,
+        "thermo_dynamic": 1798.3353063244763,
+        "mini_mahalanobis": 13663.5078125,
+        "cov_fusion": 2018.001043210947,
+        "max_fusion": 7.058491601692287
+      },
+      "transition_cut": 3.5,
+      "fusion_rank_correlation": [
+        [
+          0.9999999999999999,
+          -0.18816326530612243,
+          -0.3765306122448979
+        ],
+        [
+          -0.18816326530612243,
+          0.9999999999999999,
+          0.058469387755102034
+        ],
+        [
+          -0.3765306122448979,
+          0.058469387755102034,
+          0.9999999999999999
+        ]
+      ]
+    },
+    {
+      "protocol": "hold50_commissioned_refit",
+      "seed": 4,
+      "source_assignment": {
+        "0": "test",
+        "1": "test",
+        "2": "test",
+        "3": "test",
+        "4": "test",
+        "5": "test",
+        "6": "test",
+        "7": "test",
+        "8": "test",
+        "9": "test",
+        "20": "reference",
+        "19": "reference",
+        "26": "calibration",
+        "21": "calibration",
+        "28": "fit",
+        "27": "fit",
+        "25": "fit",
+        "23": "fit",
+        "22": "fit",
+        "24": "fit",
+        "10": "reference",
+        "13": "calibration",
+        "18": "fit",
+        "12": "fit",
+        "16": "fit",
+        "15": "fit",
+        "17": "fit",
+        "14": "fit",
+        "11": "fit"
+      },
+      "target_fit_blocks": [
+        0,
+        1,
+        2
+      ],
+      "calibration_blocks": [
+        3,
+        4
+      ],
+      "normal_test_blocks": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "thresholds": {
+        "ashrae_precision": 45.509454154607866,
+        "raw_lw": 44.677967998828805,
+        "invariant_precision": 62.195034377218896,
+        "conditional_poly1": 870.3310649673158,
+        "regime_static": 810.340107959441,
+        "regime_global": 449.7976750102562,
+        "regime_cluster": 449.7976750102562,
+        "regime_load_global": 371.84544205393115,
+        "regime_load_cluster": 383.6250450721945,
+        "regime_thermo_cluster": 375.1197814830281,
+        "regime_global_target_refit": 54.930177321489076,
+        "regime_load_global_target_refit": 63.010893838153045,
+        "regime_thermo_cluster_target_refit": 30.045715351046837,
+        "thermo_dynamic": 251.6189787655021,
+        "mini_mahalanobis": 12784.248046875,
+        "cov_fusion": 647.0794401531558,
+        "max_fusion": 5.089058663343052
+      },
+      "transition_cut": 3.5,
+      "fusion_rank_correlation": [
+        [
+          0.9999999999999999,
+          -0.18816326530612243,
+          -0.3765306122448979
+        ],
+        [
+          -0.18816326530612243,
+          0.9999999999999999,
+          0.058469387755102034
+        ],
+        [
+          -0.3765306122448979,
+          0.058469387755102034,
+          0.9999999999999999
+        ]
+      ]
+    }
+  ],
+  "segment_delay": "Decision count since first observed valid faulty window in a contiguous artificial segment."
+}

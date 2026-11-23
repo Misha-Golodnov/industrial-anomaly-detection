@@ -56,6 +56,16 @@ class MiniRocketTests(unittest.TestCase):
         np.testing.assert_array_equal(model.fit_indices_, expected)
         self.assertEqual(model.n_train_windows_, 16)
 
+    def test_reusing_feature_map_and_head_matches_the_end_to_end_detector(self):
+        train = self.model.transform_features(self.X)
+        head = MiniRocketNoveltyIndex().fit_feature_head(train)
+        query = self.X[:11] * 2
+        np.testing.assert_allclose(
+            head.score_features(self.model.transform_features(query)),
+            self.model.score(query),
+            atol=1e-10,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

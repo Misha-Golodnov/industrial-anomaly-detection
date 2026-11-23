@@ -1,0 +1,290 @@
+{
+  "config": {
+    "faults": [
+      3,
+      9,
+      15
+    ],
+    "windows": [
+      12,
+      24,
+      48
+    ],
+    "strides": [
+      4,
+      8,
+      16
+    ],
+    "mini_features": [
+      168,
+      672,
+      1344
+    ],
+    "svm_nu": [
+      0.02,
+      0.05,
+      0.15
+    ],
+    "svm_gamma_multiplier": [
+      0.25,
+      1.0,
+      4.0
+    ],
+    "max_fit_windows": 3072,
+    "seed": 0,
+    "hypotheses": {
+      "mini_grid": "Window width, decision stride and PPV count change sensitivity to persistent versus short-lived defects. Select SVM parameters on normal run tail stability, with a fixed 24/8/672 control. Recalibrate each stride and replay the dynamic baseline at the same cadence.",
+      "heads": "A shrinkage Mahalanobis or isolation/local density head can outperform radial SVM on the same MiniRocket features by scoring departures that do not substantially alter similarity to support vectors.",
+      "representation": "PPV from the unpadded zero-sum kernel bank loses constant offsets and masks local ordering. Appending level and spread or using ROCKET or full MultiRocket improves early discrimination at a fixed alarm budget. Directly measure invariance on shifted normal windows.",
+      "neural": "A temporal bottleneck reconstruction and a causal dilated TCN prediction error preserve levels and lag structure that pooled random convolutions discard. Compare on the same fault runs and decision grid.",
+      "fusion": "A dependence-corrected combination of dynamic, moment and convolution scores retains complementary evidence better than max fusion."
+    }
+  },
+  "thresholds": {
+    "tep_dynamic_s4": 4.031007911975293,
+    "innovation_mean_s4": 1.8665072142639507,
+    "tep_dynamic_s8": 3.8782599200928223,
+    "innovation_mean_s8": 1.7706246973418973,
+    "tep_dynamic_s16": 3.9761190808277784,
+    "innovation_mean_s16": 1.7273992915912382,
+    "mini_w24_s8_k672_svm_normal": 0.10367738914646668,
+    "mini_w24_s8_k672_svm_default": 4.472013815462704,
+    "mini_w24_s8_k672_iforest": 0.5020143865748785,
+    "mini_w24_s8_k672_lof": 1.105855941772461,
+    "mini_w24_s8_k672_mahalanobis": 982.875732421875,
+    "mini_w24_s8_k672_moments_mahalanobis": 1138.00634765625,
+    "mini_w24_s8_k672_moments_only_mahalanobis": 173.3641815185547,
+    "mini_w12_s8_k672_svm_default": 4.0875130922635705,
+    "mini_w48_s8_k672_svm_default": 4.524133106175313,
+    "mini_w24_s4_k672_svm_default": 4.366100090284933,
+    "mini_w24_s16_k672_svm_default": 4.233893029372151,
+    "mini_w24_s8_k168_svm_default": 8.759299210041316,
+    "mini_w24_s8_k1344_svm_default": 4.304690257407721,
+    "valid_ppv_w24_s8_k672_mahalanobis": 1262.297119140625,
+    "multi_w24_s8_k84_mahalanobis": 1527.231201171875,
+    "rocket_w24_s8_k336_mahalanobis": 1001.3853149414062,
+    "window_moments": 1.2736563984079696,
+    "autoencoder": 1.550001621246338,
+    "tcn": 1.491460919380188,
+    "rocket_cov_fusion": 50.29902457466132,
+    "rocket_max_fusion": 1.2128158554890969,
+    "split_alpha_s4": 1.0,
+    "split_alpha_s8": 1.0,
+    "split_alpha_s16": 1.0
+  },
+  "stride_by_method": {
+    "tep_dynamic_s4": 4,
+    "innovation_mean_s4": 4,
+    "tep_dynamic_s8": 8,
+    "innovation_mean_s8": 8,
+    "tep_dynamic_s16": 16,
+    "innovation_mean_s16": 16,
+    "mini_w24_s8_k672_svm_normal": 8,
+    "mini_w24_s8_k672_svm_default": 8,
+    "mini_w24_s8_k672_iforest": 8,
+    "mini_w24_s8_k672_lof": 8,
+    "mini_w24_s8_k672_mahalanobis": 8,
+    "mini_w24_s8_k672_moments_mahalanobis": 8,
+    "mini_w24_s8_k672_moments_only_mahalanobis": 8,
+    "mini_w12_s8_k672_svm_default": 8,
+    "mini_w48_s8_k672_svm_default": 8,
+    "mini_w24_s4_k672_svm_default": 4,
+    "mini_w24_s16_k672_svm_default": 16,
+    "mini_w24_s8_k168_svm_default": 8,
+    "mini_w24_s8_k1344_svm_default": 8,
+    "valid_ppv_w24_s8_k672_mahalanobis": 8,
+    "multi_w24_s8_k84_mahalanobis": 8,
+    "rocket_w24_s8_k336_mahalanobis": 8,
+    "window_moments": 8,
+    "autoencoder": 8,
+    "tcn": 8,
+    "rocket_cov_fusion": 8,
+    "rocket_max_fusion": 8,
+    "split_alpha_s4": 4,
+    "split_alpha_s8": 8,
+    "split_alpha_s16": 16
+  },
+  "split_alpha_branch_thresholds": {
+    "4": [
+      5.278908371991278,
+      2.26095555919614
+    ],
+    "8": [
+      5.357209235202515,
+      2.1992769121794518
+    ],
+    "16": [
+      5.229551773953313,
+      1.890413950295422
+    ]
+  },
+  "first_decision_sample": 48,
+  "full_run_alpha": 0.05,
+  "feature_backends": {
+    "mini": "sktime",
+    "multi": "aeon",
+    "rocket": "aeon",
+    "valid_ppv": "KernelBank"
+  },
+  "transforms": [
+    {
+      "kind": "mini",
+      "width": 24,
+      "stride": 8,
+      "count": 672,
+      "outputs": 672
+    },
+    {
+      "kind": "mini",
+      "width": 12,
+      "stride": 8,
+      "count": 672,
+      "outputs": 672
+    },
+    {
+      "kind": "mini",
+      "width": 48,
+      "stride": 8,
+      "count": 672,
+      "outputs": 672
+    },
+    {
+      "kind": "mini",
+      "width": 24,
+      "stride": 4,
+      "count": 672,
+      "outputs": 672
+    },
+    {
+      "kind": "mini",
+      "width": 24,
+      "stride": 16,
+      "count": 672,
+      "outputs": 672
+    },
+    {
+      "kind": "mini",
+      "width": 24,
+      "stride": 8,
+      "count": 168,
+      "outputs": 168
+    },
+    {
+      "kind": "mini",
+      "width": 24,
+      "stride": 8,
+      "count": 1344,
+      "outputs": 1344
+    },
+    {
+      "kind": "valid_ppv",
+      "width": 24,
+      "stride": 8,
+      "count": 672,
+      "outputs": 672
+    },
+    {
+      "kind": "multi",
+      "width": 24,
+      "stride": 8,
+      "count": 84,
+      "outputs": 672
+    },
+    {
+      "kind": "rocket",
+      "width": 24,
+      "stride": 8,
+      "count": 336,
+      "outputs": 672
+    }
+  ],
+  "normal_selected_svm": {
+    "mini_w24_s8_k672": {
+      "nu": 0.05,
+      "gamma_multiplier": 4.0,
+      "normal_loss": 0.0045089245890117
+    },
+    "mini_w12_s8_k672": {
+      "nu": 0.05,
+      "gamma_multiplier": 1.0,
+      "normal_loss": 0.00957973593431987
+    },
+    "mini_w48_s8_k672": {
+      "nu": 0.05,
+      "gamma_multiplier": 1.0,
+      "normal_loss": 0.007042352669797759
+    },
+    "mini_w24_s4_k672": {
+      "nu": 0.05,
+      "gamma_multiplier": 1.0,
+      "normal_loss": 0.010620171076832784
+    },
+    "mini_w24_s16_k672": {
+      "nu": 0.05,
+      "gamma_multiplier": 1.0,
+      "normal_loss": 0.008516070941387201
+    },
+    "mini_w24_s8_k168": {
+      "nu": 0.05,
+      "gamma_multiplier": 1.0,
+      "normal_loss": 0.0046599417493026814
+    },
+    "mini_w24_s8_k1344": {
+      "nu": 0.05,
+      "gamma_multiplier": 1.0,
+      "normal_loss": 0.006068826529120974
+    }
+  },
+  "neural_training_loss": {
+    "autoencoder": [
+      0.9710535332560539,
+      0.8674929514527321,
+      0.8058382719755173,
+      0.7819980978965759,
+      0.7724802369872729,
+      0.7636824647585551,
+      0.756478508313497,
+      0.7468097607294718,
+      0.7370752021670341,
+      0.7277312402923902,
+      0.7200478712717692,
+      0.7137962207198143
+    ],
+    "tcn": [
+      0.9226933891574541,
+      0.7230367884039879,
+      0.6229416827360789,
+      0.5643757755557696,
+      0.5314624086022377,
+      0.5130150839686394,
+      0.5009457605580488,
+      0.49220426628986996,
+      0.48542793095111847,
+      0.47995496913790703,
+      0.4754147566854954,
+      0.4715039258201917
+    ]
+  },
+  "fusion_names": [
+    "tep_dynamic_s8",
+    "window_moments",
+    "mini_w24_s8_k672_mahalanobis"
+  ],
+  "fusion_rank_correlation": [
+    [
+      1.0,
+      0.29981024751971413,
+      0.1705939248483069
+    ],
+    [
+      0.29981024751971413,
+      1.0,
+      0.20094141738498417
+    ],
+    [
+      0.1705939248483069,
+      0.2009414173849842,
+      1.0
+    ]
+  ]
+}

@@ -50,9 +50,8 @@ class MiniRocketNoveltyIndex(NoveltyDetector):
     def _panel_array(X: np.ndarray) -> np.ndarray:
         return np.ascontiguousarray(X.transpose(0, 2, 1), dtype=np.float32)
 
-    def fit_windows(self, X: np.ndarray) -> None:
-        from sklearn.preprocessing import StandardScaler
-        from sklearn.svm import OneClassSVM
+    def fit_transform_features(self, X: np.ndarray) -> np.ndarray:
+        """Fit MiniRocket on the selected training windows and return raw PPV."""
         from sktime.transformations.rocket import MiniRocketMultivariate
 
         windows = check_windows(X, allow_empty=False)
@@ -80,10 +79,45 @@ class MiniRocketNoveltyIndex(NoveltyDetector):
         started = perf_counter()
         self.transformer_.fit(sample)
         self.transform_fit_seconds_ = perf_counter() - started
-        self.scaler_ = StandardScaler() if self.standardize else None
-        # Train features are bounded by max_train_windows; test features never accumulate.
         features = np.asarray(self.transformer_.transform(sample), dtype=np.float32)
         self.n_features_out_ = int(features.shape[1])
+        if hasattr(self, "head_"):
+            del self.head_
+        return features
+
+    def _scoring_windows(self, X: np.ndarray) -> np.ndarray:
+        if not hasattr(self, "transformer_"):
+            raise RuntimeError(
+                "Fit the MiniRocket feature map before transforming windows."
+            )
+        windows = check_windows(X, allow_empty=True)
+        if windows.shape[1:] != self.shape_ or not np.isfinite(windows).all():
+            raise ValueError("Window shape or finite-value check failed.")
+        return windows
+
+    def _feature_batches(self, windows: np.ndarray):
+        for start in range(0, len(windows), self.batch_size):
+            batch = slice(start, start + self.batch_size)
+            features = np.asarray(
+                self.transformer_.transform(self._panel_array(windows[batch])),
+                dtype=np.float32,
+            )
+            yield batch, features
+
+    def transform_features(self, X: np.ndarray) -> np.ndarray:
+        """Read the same fitted representation for alternative novelty heads."""
+        windows = self._scoring_windows(X)
+        result = np.empty((len(windows), self.n_features_out_), dtype=np.float32)
+        for batch, features in self._feature_batches(windows):
+            result[batch] = features
+        return result
+
+    def fit_feature_head(self, features: np.ndarray) -> MiniRocketNoveltyIndex:
+        """Fit the existing SVM on raw training PPV from a shared feature map."""
+        from sklearn.preprocessing import StandardScaler
+        from sklearn.svm import OneClassSVM
+
+        self.scaler_ = StandardScaler() if self.standardize else None
         if self.scaler_ is not None:
             features = self.scaler_.fit_transform(features)
         self.head_ = OneClassSVM(
@@ -98,21 +132,25 @@ class MiniRocketNoveltyIndex(NoveltyDetector):
         self.head_.fit(features)
         self.svm_fit_seconds_ = perf_counter() - started
         self.n_support_ = len(self.head_.support_)
+        return self
+
+    def score_features(self, features: np.ndarray) -> np.ndarray:
+        if not hasattr(self, "head_"):
+            raise RuntimeError(
+                "Fit the One-Class SVM before scoring MiniRocket features."
+            )
+        if self.scaler_ is not None:
+            features = self.scaler_.transform(features)
+        return -self.head_.decision_function(features)
+
+    def fit_windows(self, X: np.ndarray) -> None:
+        self.fit_feature_head(self.fit_transform_features(X))
 
     def anomaly_score(self, X: np.ndarray) -> np.ndarray:
         if not hasattr(self, "head_"):
             raise RuntimeError("РЎРЅР°С‡Р°Р»Р° РІС‹Р·РѕРІРёС‚Рµ fit.")
-        windows = check_windows(X, allow_empty=True)
-        if windows.shape[1:] != self.shape_ or not np.isfinite(windows).all():
-            raise ValueError("Window shape or finite-value check failed.")
+        windows = self._scoring_windows(X)
         result = np.empty(len(windows), dtype=np.float64)
-        for start in range(0, len(windows), self.batch_size):
-            stop = min(start + self.batch_size, len(windows))
-            features = np.asarray(
-                self.transformer_.transform(self._panel_array(windows[start:stop])),
-                dtype=np.float32,
-            )
-            if self.scaler_ is not None:
-                features = self.scaler_.transform(features)
-            result[start:stop] = -self.head_.decision_function(features)
+        for batch, features in self._feature_batches(windows):
+            result[batch] = self.score_features(features)
         return result
