@@ -76,7 +76,7 @@
       <bpmn:incoming>Flow_01</bpmn:incoming>
       <bpmn:outgoing>Flow_02</bpmn:outgoing>
     </bpmn:task>
-    <bpmn:task id="Task_Defer" name="Отложить; копить данные">
+    <bpmn:task id="Task_Defer" name="Отложить; уведомить в Telegram">
       <bpmn:incoming>Flow_DataNo</bpmn:incoming>
       <bpmn:outgoing>Flow_04</bpmn:outgoing>
     </bpmn:task>
@@ -146,7 +146,7 @@
       <bpmn:incoming>Flow_BudgetNo</bpmn:incoming>
       <bpmn:outgoing>Flow_Loop</bpmn:outgoing>
     </bpmn:task>
-    <bpmn:task id="Task_KeepCurrent" name="Оставить текущую модель">
+    <bpmn:task id="Task_KeepCurrent" name="Оставить модель; уведомить в Telegram">
       <bpmn:incoming>Flow_BudgetYes</bpmn:incoming>
       <bpmn:incoming>Flow_BetterNo</bpmn:incoming>
       <bpmn:outgoing>Flow_10</bpmn:outgoing>
@@ -163,7 +163,7 @@
       <bpmn:outgoing>Flow_ApprNo</bpmn:outgoing>
       <bpmn:outgoing>Flow_ApprYes</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:task id="Task_Reject" name="Записать отказ и причину">
+    <bpmn:task id="Task_Reject" name="Записать отказ; уведомить в Telegram">
       <bpmn:incoming>Flow_ApprNo</bpmn:incoming>
       <bpmn:outgoing>Flow_14</bpmn:outgoing>
     </bpmn:task>
@@ -189,14 +189,14 @@
       <bpmn:outgoing>Flow_17</bpmn:outgoing>
       <bpmn:dataOutputAssociation id="DA_Registry"><bpmn:targetRef>Store_Registry</bpmn:targetRef></bpmn:dataOutputAssociation>
     </bpmn:task>
-    <bpmn:task id="Task_Docs" name="Обновить model card и журнал">
+    <bpmn:task id="Task_Docs" name="Обновить model card; уведомить в Telegram">
       <bpmn:incoming>Flow_17</bpmn:incoming>
       <bpmn:outgoing>Flow_18</bpmn:outgoing>
     </bpmn:task>
     <bpmn:endEvent id="End_Deployed" name="Новая версия в эксплуатации">
       <bpmn:incoming>Flow_18</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:task id="Task_Rollback" name="Откат к прежней версии">
+    <bpmn:task id="Task_Rollback" name="Откатить модель; уведомить в Telegram">
       <bpmn:incoming>Flow_ShadowNo</bpmn:incoming>
       <bpmn:outgoing>Flow_19</bpmn:outgoing>
     </bpmn:task>
