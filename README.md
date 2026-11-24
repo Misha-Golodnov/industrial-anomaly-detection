@@ -188,6 +188,37 @@ MEWMA/scan, covariance selection, physical-feature LDA и severity signatures.
 
 [Объединение динамики и инноваций на TEP](results/tep_fusion_2026-11-07/report.md)
 сравнивает три схемы калибровки общей тревоги и измеряет задержку по каждому отказу.
+
+[Новые остаточные детекторы, ROCKET и режимы RP-1043](results/novelty_research_2026-11-23/README.md)
+содержат воспроизводимые эксперименты по раннему обнаружению IDV 3/9/15 и
+по ложным тревогам при переносе на невиданные рабочие режимы.
+
 ## Документация модели и процесса эксплуатации
 
 
+
+
+## MiniRocket для одноклассового поиска новизны
+
+`notebooks/05_minirocket_novelty_detection.ipynb` исследует библиотечный sktime
+MiniRocketMultivariate + RBF One-Class SVM на TEP. По умолчанию это предварительный
+пилот по5 прогонов в каждой нормальной части и для каждого из20 отказов,
+W24/stride8/52 канала и normal-validation window-FPR1%. Полный500-run тест не выполнен.
+Центроид и TEP-комбинация заново сравниваются на тех же выбранных прогонах.
+
+Используется общая `.venv` проекта без понижения существующих NumPy/Pandas/SciPy:
+
+```powershell
+poetry install
+.venv/Scripts/python.exe -m pip install -r requirements-minirocket.txt
+```
+
+Зависимости sktime1.3.0 и numba0.68.1 совместимы с текущими версиями проекта;
+дополнительное окружение/ядро не требуется. Результаты сохраняются в
+`results/minirocket_novelty/`, включая обученную модель joblib и manifest.
+
+Опциональный `LimitedTEPLoader` читает выбранные прогоны через проверенный
+private callback API pyreadr0.5.8, сохраняя стандартные split, scaling и metrics.
+Исходные RData не копируются, существующий loader по умолчанию не меняется.
+Проверки: `python -m unittest discover -s tests -p 'test_minirocket.py'`
+и аналогично `test_limited.py`.

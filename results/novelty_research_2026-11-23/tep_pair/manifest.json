@@ -1,0 +1,67 @@
+{
+  "config": {
+    "hypothesis": "The first-stage multihorizon mean and whitened innovation energy react to different physical signatures. Combine these two branches and test whether early recall rises versus historical split-alpha fusion without increasing false alarms. Fix branch budgets at 0.025 or 0.02, calibrate reference-scaled maxima and dependence-adjusted scores at both 0.025 and 0.05, and report every variant.",
+    "branch_budgets": [
+      0.02,
+      0.025
+    ],
+    "joint_budgets": [
+      0.025,
+      0.05
+    ]
+  },
+  "faults": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "thresholds": {
+    "pair_split_0.02": 1.0,
+    "pair_split_0.025": 1.0,
+    "pair_max_0.025": 1.4067295145153034,
+    "pair_max_0.05": 1.1424161932413264,
+    "pair_cov_0.025": 63.54987574872976,
+    "pair_cov_0.05": 59.04665636531352
+  },
+  "branch_limits": {
+    "0.02": [
+      2.0242334714102097,
+      3.0189495527048367
+    ],
+    "0.025": [
+      1.9547805245422585,
+      2.885883385010538
+    ]
+  },
+  "normal_reference_scales": [
+    1.5551441187755244,
+    2.6426004555654155
+  ],
+  "normal_reference_rank_correlation": [
+    [
+      1.0,
+      0.08630457462523339
+    ],
+    [
+      0.08630457462523337,
+      1.0
+    ]
+  ]
+}

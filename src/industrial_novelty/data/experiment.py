@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -76,6 +76,7 @@ class Experiment:
         val: WindowBatch | None,
         normal_test: WindowBatch,
         faulty_testing_path: Path,
+        loader: Callable[[Path], pd.DataFrame] = load_tep_file,
     ) -> None:
         self.config = config
         self.scaler = scaler
@@ -83,6 +84,7 @@ class Experiment:
         self.val = val
         self.normal_test = normal_test
         self.channel_names = train.channel_names
+        self._loader = loader
         self._faulty_testing_path = faulty_testing_path
         self._faulty_frame: pd.DataFrame | None = None
 
@@ -152,7 +154,7 @@ class Experiment:
 
     def _load_faulty_frame(self) -> pd.DataFrame:
         if self._faulty_frame is None:
-            self._faulty_frame = load_tep_file(self._faulty_testing_path)
+            self._faulty_frame = self._loader(self._faulty_testing_path)
         return self._faulty_frame
 
     def __repr__(self) -> str:
@@ -164,27 +166,47 @@ class Experiment:
         )
 
 
-def build_experiment(config: ExperimentConfig | None = None) -> Experiment:
+def build_experiment(
+    config: ExperimentConfig | None = None,
+    *,
+    loader: Callable[[Path], pd.DataFrame] = load_tep_file,
+) -> Experiment:
     """Собрать окна, на которых можно обучать и сравнивать модели.
 
     Масштаб считается по отсчётам обучающих прогонов, каждый отсчёт один раз.
     Валидация, нормальный тест и неисправный тест этот масштаб только применяют.
     Разбиение идёт по ``simulationRun``: соседние отсчёты одного прогона не
-    попадают в разные части нормального обучения.
+    попадают в разные части нормального обучения. Optional ``loader`` may
+    provide ``training_split`` computed from full-file identifiers before
+    bounded I/O; the default loader and all previous calls are unchanged.
     """
+    # Optional loader injection changes only I/O; splitting, scaling and metrics stay shared.
     config = config or ExperimentConfig()
+    if getattr(loader, "config", config) != config:
+        raise ValueError("The bounded loader and experiment configurations differ.")
     channels = resolve_channels(config.channels)
     paths = _resolve_paths(config.data_dir)
     _require_file(paths["fault_free_training"])
     _require_file(paths["fault_free_testing"])
 
-    training = load_tep_file(paths["fault_free_training"])
+    training = loader(paths["fault_free_training"])
     _require_columns(training, channels)
-    train_ids, val_ids = split_run_ids(
-        training["simulationRun"].to_numpy(),
-        val_fraction=config.val_fraction,
-        seed=config.seed,
-    )
+    preserved_split = getattr(loader, "training_split", None)
+    if preserved_split is None:
+        train_ids, val_ids = split_run_ids(
+            training["simulationRun"].to_numpy(),
+            val_fraction=config.val_fraction,
+            seed=config.seed,
+        )
+    else:
+        # A bounded loader split the FULL identifier list before selecting rows.
+        train_ids, val_ids = preserved_split
+        available = set(training["simulationRun"].unique())
+        if (
+            set(train_ids) & set(val_ids)
+            or not (set(train_ids) | set(val_ids)) <= available
+        ):
+            raise ValueError("The bounded loader supplied invalid training split IDs.")
     train_ids = _cap_ids(train_ids, config.max_runs)
     val_ids = _cap_ids(val_ids, config.max_runs)
     scaler = ChannelScaler().fit(
@@ -220,7 +242,7 @@ def build_experiment(config: ExperimentConfig | None = None) -> Experiment:
         _require_normal(val, "val")
     _require_normal(train, "train")
 
-    normal = load_tep_file(paths["fault_free_testing"])
+    normal = loader(paths["fault_free_testing"])
     _require_columns(normal, channels)
     normal_ids = _cap_ids(
         np.array(sorted(int(value) for value in normal["simulationRun"].unique())),
@@ -246,6 +268,7 @@ def build_experiment(config: ExperimentConfig | None = None) -> Experiment:
         val=val,
         normal_test=normal_test,
         faulty_testing_path=paths["faulty_testing"],
+        loader=loader,
     )
 
 

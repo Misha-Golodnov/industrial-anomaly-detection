@@ -1,0 +1,54 @@
+{
+  "plan": {
+    "hypothesis": "The channel diagnostic suggests that one-step residuals carry most of the IDV 3 signal. Separate forecast horizon from scan width with identical history, warmup, normalization and full-run alarm calibration.",
+    "faults": [
+      3,
+      9,
+      15
+    ],
+    "forecast_horizons": [
+      [
+        1
+      ],
+      [
+        8
+      ],
+      [
+        24
+      ],
+      [
+        1,
+        8,
+        24
+      ]
+    ],
+    "fixed_widths": [
+      8,
+      16,
+      32,
+      64
+    ]
+  },
+  "thresholds": {
+    "h1_w8": 1.5008869185029017,
+    "h1_multiscale": 1.7311104175411067,
+    "h8_w8": 1.5320374231641567,
+    "h8_multiscale": 1.7248861623933034,
+    "h24_w8": 1.4830559842208755,
+    "h24_multiscale": 1.6823312734415128,
+    "h1_8_24_w8": 1.4134026252468628,
+    "h1_8_24_multiscale": 1.7232068644736245,
+    "h1_w16": 1.6067984358352398,
+    "h8_w16": 1.4921711779629137,
+    "h24_w16": 1.441076070109165,
+    "h1_8_24_w16": 1.5714983717719224,
+    "h1_w32": 1.5692403545773945,
+    "h8_w32": 1.4928390464925494,
+    "h24_w32": 1.4716932559849372,
+    "h1_8_24_w32": 1.6118523690451931,
+    "h1_w64": 1.4653982448385436,
+    "h8_w64": 1.4687180645012037,
+    "h24_w64": 1.3939082574992645,
+    "h1_8_24_w64": 1.4481316546163119
+  }
+}

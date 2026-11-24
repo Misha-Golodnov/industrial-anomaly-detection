@@ -1,0 +1,66 @@
+{
+  "tep": {
+    "faults": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+    "alpha": 0.05,
+    "hypotheses": {
+      "residual_precision": "Cross-channel whitening of causal forecast residual means improves 120-minute recall on IDV 3/9/15 at the same nominal full-run false-alarm rate. Compare diagonal against shrinkage precision with identical forecasting and windows.",
+      "residual_adaptive": "An adaptive window starting after a lull in directional residual accumulation catches persistent low-amplitude departures sooner than fixed windows. Calibrate on run maxima and compare fresh crossings as well as delay.",
+      "residual_stiction": "Variance in whitened short-lag innovations adds evidence of intermittent actuator dynamics, which the mean-only branch can miss. Evaluate IDV 15 separately and monitor normal run alarms.",
+      "residual_forecast": "A sparse, multihorizon linear forecast of changes retains phase and slow response suppressed by one-step prediction. Compare its residual scan against the VAR residual scan.",
+      "residual_fusion": "Correcting redundancy among simultaneous scores and accumulating moderate directional evidence improves early recall versus the historical max and split-budget fusion at the same alarm budget."
+    }
+  },
+  "tep_pair": {
+    "hypothesis": "The first-stage multihorizon mean and whitened innovation energy react to different physical signatures. Combine these two branches and test whether early recall rises versus historical split-alpha fusion without increasing false alarms. Fix branch budgets at 0.025 or 0.02, calibrate reference-scaled maxima and dependence-adjusted scores at both 0.025 and 0.05, and report every variant.",
+    "branch_budgets": [0.02, 0.025],
+    "joint_budgets": [0.025, 0.05]
+  },
+  "tep_diagnostics": {
+    "hypothesis": "Weak feed-temperature faults change only a small set of channel forecast errors, and IDV 15 raises squared innovations in the condenser loop. Check all channels for 40 observations after onset, matched to the same normal interval. This is attribution only.",
+    "faults": [3, 9, 15],
+    "post_onset_samples": 40,
+    "condenser_channels": ["xmeas_11", "xmeas_22", "xmv_11"]
+  },
+  "tep_scales": {
+    "hypothesis": "The channel diagnostic suggests that one-step residuals carry most of the IDV 3 signal. Separate forecast horizon from scan width with identical history, warmup, normalization and full-run alarm calibration.",
+    "faults": [3, 9, 15],
+    "forecast_horizons": [[1], [8], [24], [1, 8, 24]],
+    "fixed_widths": [8, 16, 32, 64]
+  },
+  "tep_pair_one_step": {
+    "hypothesis": "After the timescale ablation, test whether a one-step change forecast with the same 39-sample warmup retains the hard-fault complementarity with whitened VAR energy. Reuse the predeclared pair fusion and budgets unchanged.",
+    "faults": [3, 9, 15]
+  },
+  "rocket": {
+    "faults": [3, 9, 15],
+    "windows": [12, 24, 48],
+    "strides": [4, 8, 16],
+    "mini_features": [168, 672, 1344],
+    "svm_nu": [0.02, 0.05, 0.15],
+    "svm_gamma_multiplier": [0.25, 1.0, 4.0],
+    "max_fit_windows": 3072,
+    "seed": 0,
+    "hypotheses": {
+      "mini_grid": "Window width, decision stride and PPV count change sensitivity to persistent versus short-lived defects. Select SVM parameters on normal run tail stability, with a fixed 24/8/672 control. Recalibrate each stride and replay the dynamic baseline at the same cadence.",
+      "heads": "A shrinkage Mahalanobis or isolation/local density head can outperform radial SVM on the same MiniRocket features by scoring departures that do not substantially alter similarity to support vectors.",
+      "representation": "PPV from the unpadded zero-sum kernel bank loses constant offsets and masks local ordering. Appending level and spread or using ROCKET or full MultiRocket improves early discrimination at a fixed alarm budget. Directly measure invariance on shifted normal windows.",
+      "neural": "A temporal bottleneck reconstruction and a causal dilated TCN prediction error preserve levels and lag structure that pooled random convolutions discard. Compare on the same fault runs and decision grid.",
+      "fusion": "A dependence-corrected combination of dynamic, moment and convolution scores retains complementary evidence better than max fusion."
+    }
+  },
+  "ashrae": {
+    "window": 48,
+    "seeds": [0, 1, 2, 3, 4],
+    "bands": [null, 40, 45, 50],
+    "alpha": 0.05,
+    "hypotheses": {
+      "transition": "Temperature setpoint, entering condenser water and their within-window changes explain nuisance variation. A shared conditional mean with local shrinkage covariance reduces false alarms on normal transients and held-out bands.",
+      "cluster": "Clustering only exogenous context produces more robust variance estimates for distinct operating modes than a single residual covariance.",
+      "adaptive_thresholds": "A context-local, partially pooled calibration threshold improves false-alarm stability across observed modes while preserving mild-fault recall. Outside calibration support it falls back to a pooled threshold.",
+      "load_proxy": "Return water temperature minus the chilled-water setpoint can distinguish changing demand from a fault. Treat it as a separate sensitivity analysis because a fault can also perturb return temperature.",
+      "commissioned": "A short confirmed-normal commissioning period in the previously unseen 50 F band improves later-block false alarms without retraining. Compare all methods, including the existing baseline, under the same target calibration protocol.",
+      "commissioned_refit": "After threshold-only commissioning suppressed both false and true alerts, test whether correcting the center and covariance of conditional residuals on the first three confirmed-normal target blocks retains more mild faults. All models in this follow-up calibrate on the next two blocks and test on the final five.",
+      "ashrae_fusion": "Whitening the joint normal score distribution of statistical, dynamic and convolution components improves low-FPR separation over an unweighted maximum."
+    }
+  }
+}

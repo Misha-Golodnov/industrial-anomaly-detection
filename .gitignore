@@ -25,3 +25,6 @@ results/ashrae_directions_*/scaling/scores/
 
 # Локальные переменные окружения
 .env
+
+# Separate optional MiniRocket environment
+.venv-minirocket/
