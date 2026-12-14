@@ -1,0 +1,11 @@
+model,check,n,finite,max_abs_difference,mean_abs_difference,spearman,allclose_1e-5
+stats,reference,8,True,0.0,0.0,1.0,True
+stats,repeat,8,True,0.0,0.0,1.0,True
+stats,shuffled,8,True,0.05409717559814453,0.013580739498138428,1.0,False
+stats,batch_half,8,True,0.04366874694824219,0.010020315647125244,1.0,False
+stats,batch_one,8,True,0.04366445541381836,0.017662525177001953,1.0,False
+rocket,reference,8,True,0.0,0.0,1.0,True
+rocket,repeat,8,True,0.0,0.0,1.0,True
+rocket,shuffled,8,True,0.00997018814086914,0.0034112930297851562,1.0,False
+rocket,batch_half,8,True,0.008352279663085938,0.0027773380279541016,1.0,False
+rocket,batch_one,8,True,0.014917373657226562,0.005511105060577393,0.9761904761904763,False

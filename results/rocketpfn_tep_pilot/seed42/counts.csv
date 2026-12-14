@@ -1,0 +1,5 @@
+role,runs,windows,window,channels
+train,20,1200,24,52
+dev,3,180,24,52
+calibration,5,300,24,52
+test,5,300,24,52

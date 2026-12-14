@@ -1,0 +1,93 @@
+{
+  "data_source": "TEP_FaultFree_Training",
+  "train_windows": 18000,
+  "dev_runs": [
+    20,
+    50,
+    75
+  ],
+  "processing_boundaries": [
+    0,
+    1200,
+    3000,
+    4500
+  ],
+  "preliminary_roles": [
+    "train",
+    "tune",
+    "dev"
+  ],
+  "window": 24,
+  "stride": 8,
+  "channels": 52,
+  "methods": [
+    "random",
+    "balanced",
+    "cluster"
+  ],
+  "sizes": [
+    100,
+    200,
+    500
+  ],
+  "preliminary_seeds": [
+    42,
+    43,
+    44
+  ],
+  "final_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "model_seed": 42,
+  "kernel_seed": 42,
+  "regressor_seed": 42,
+  "n_kernels": 100,
+  "active_pca_components": 8,
+  "permutations": 1,
+  "n_estimators": 1,
+  "kmeans_n_init": 3,
+  "batch_sizes": [
+    64,
+    128
+  ],
+  "target_fpr": 0.01,
+  "decision": "score > threshold",
+  "criteria": {
+    "spearman_min": 0.99,
+    "window_flip_max": 0.002,
+    "run_flip_max": 0.05
+  },
+  "bootstrap": {
+    "replicates": 2000,
+    "seed": 2026,
+    "unit": "simulation_run"
+  },
+  "selection": {
+    "candidate_count": 2,
+    "disallow_incomplete_or_duplicate_memberships": true,
+    "order": [
+      "all_pairs_pass",
+      "pair_pass_fraction_desc",
+      "worst_normalized_deviation_asc",
+      "median_spearman_desc",
+      "fpr_distance_to_target_asc",
+      "mean_nearest_distance_asc",
+      "seconds_per_window_asc",
+      "size_asc",
+      "method"
+    ],
+    "worst_normalized_deviation": "max((1 - min_spearman) / 0.01, max_window_flip / 0.002, max_run_flip / 0.05)",
+    "rank_rounding": {
+      "deviation": 2,
+      "median_spearman": 3,
+      "fpr_distance": 4
+    },
+    "batch_selection": "128 only when all point criteria pass, neither interval crosses a limit, and measured Dev75 throughput is higher",
+    "final_context_seed": 42,
+    "fallback": "Freeze best completed finalist using the same ranking and record all violations. No expansion of search."
+  }
+}

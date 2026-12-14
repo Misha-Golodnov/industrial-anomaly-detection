@@ -1,0 +1,19 @@
+{
+  "executed_cells": 10,
+  "figures": 6,
+  "checked_score_rows": 59700,
+  "empirical_threshold_budget_checked": true,
+  "run_roles_disjoint": true,
+  "checked_pair_counts": {
+    "batch": 10,
+    "context": 27,
+    "factors": 26
+  },
+  "old_artifact_hashes_unchanged": true,
+  "new_unit_tests": 4,
+  "targeted_tests_total": 28,
+  "resume_check": "1500 saved B1 scores loaded in project with zero inference budget",
+  "ruff": "check and format passed",
+  "pre_commit_validate_config": "passed",
+  "pre_commit_run": "blocked: Windows denied creation of temporary hook repository"
+}

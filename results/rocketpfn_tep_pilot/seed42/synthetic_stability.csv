@@ -1,0 +1,6 @@
+check,n,finite,max_abs_difference,mean_abs_difference,spearman,allclose_1e-5
+reference,8,True,0.0,0.0,1.0,True
+repeat,8,True,0.0,0.0,1.0,True
+shuffled,8,True,0.3256371021270752,0.1276092231273651,0.9285714285714287,False
+batch_half,8,True,0.22678375244140625,0.07196170091629028,1.0,False
+batch_one,8,True,0.22678565979003906,0.0916726291179657,0.9523809523809524,False

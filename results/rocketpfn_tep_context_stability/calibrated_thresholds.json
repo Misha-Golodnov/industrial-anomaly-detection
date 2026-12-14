@@ -1,0 +1,39 @@
+{
+  "decision": "score > threshold",
+  "target_fpr": 0.01,
+  "configuration_sha256": "644cb6efdd4cda5174e58b47f58cf36bee31d4e4e644addfde40ddd61e1cc44b",
+  "thresholds": [
+    {
+      "representation": "rocket",
+      "batch": 128,
+      "score_seconds": 103.9338702998939,
+      "n_windows": 3420,
+      "n_runs": 57,
+      "n_window_alarms": 34,
+      "n_run_alarms": 16,
+      "threshold": 24.765624010496097,
+      "window_fpr": 0.009941520467836258,
+      "run_far": 0.2807017543859649,
+      "window_fpr_lo": 0.005263157894736842,
+      "window_fpr_hi": 0.014912280701754385,
+      "run_far_lo": 0.17543859649122806,
+      "run_far_hi": 0.40350877192982454
+    },
+    {
+      "representation": "stats",
+      "batch": 128,
+      "score_seconds": 104.13546179997502,
+      "n_windows": 3420,
+      "n_runs": 57,
+      "n_window_alarms": 34,
+      "n_run_alarms": 12,
+      "threshold": 28.060377321365777,
+      "window_fpr": 0.009941520467836258,
+      "run_far": 0.21052631578947367,
+      "window_fpr_lo": 0.004093567251461989,
+      "window_fpr_hi": 0.017543859649122806,
+      "run_far_lo": 0.10526315789473684,
+      "run_far_hi": 0.3333333333333333
+    }
+  ]
+}

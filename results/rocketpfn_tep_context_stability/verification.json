@@ -1,0 +1,10 @@
+{
+  "previous_artifacts_unchanged": true,
+  "preliminary_contexts": 27,
+  "finalists": 2,
+  "finalist_pairs_across_dev_sizes": 60,
+  "checked_dev_score_rows": 79200,
+  "final_calibration_rows": 6840,
+  "executed_cells": 7,
+  "artifacts_verified": 2
+}

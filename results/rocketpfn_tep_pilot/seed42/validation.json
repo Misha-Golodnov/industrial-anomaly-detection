@@ -1,0 +1,30 @@
+{
+  "notebook_code_cells": 14,
+  "notebook_executed_without_error": true,
+  "new_unit_tests_passed": 19,
+  "full_suite_first_run": {
+    "total": 101,
+    "passed": 99,
+    "windows_environment_errors": 2
+  },
+  "targeted_retry": {
+    "ashrae_temporary_directory": "passed with workspace ACLs",
+    "transfer": "blocked by Win32 named pipe restriction in joblib ThreadPool"
+  },
+  "verified_unit_tests_total": 100,
+  "pre_commit": "launcher blocked during git submodule by MSYS signal pipe Win32 error5; no hook success claimed",
+  "ruff": "check and format passed for all new Python/tests/notebook files",
+  "poetry_check_lock": "passed",
+  "pip_check": "passed",
+  "previous_installed_versions_changed": 0,
+  "gpu_inference": "not executed; torch2.10.0+cpu; physical GTX1650Ti4GiB found via NVML",
+  "checkpoint_sha256_verified": true,
+  "source_manifest_hashes_verified": true,
+  "pre_commit_text_checks": {
+    "checked_text_files": 26,
+    "trailing_whitespace": "passed",
+    "end_of_file": "passed",
+    "large_files": "passed; all artifacts below15MiB",
+    "toml": "passed via poetry check --lock"
+  }
+}

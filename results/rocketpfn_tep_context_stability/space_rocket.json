@@ -1,0 +1,88 @@
+{
+  "kind": "rocket",
+  "n_kernels": 100,
+  "n_fit_windows": 18000,
+  "n_raw_features": 200,
+  "n_kept_features": 200,
+  "n_components": 32,
+  "seed": 42,
+  "n_jobs": 2,
+  "rocket_normalise": false,
+  "pca_whiten": false,
+  "explained_variance_ratio": [
+    0.04657164529862772,
+    0.03235366270922463,
+    0.017927639243239354,
+    0.016266372140440483,
+    0.013416994305071461,
+    0.012682534675838455,
+    0.012408530565427324,
+    0.011598039283598574,
+    0.011328843105766614,
+    0.011163948414346345,
+    0.010554360674484663,
+    0.01010596438635781,
+    0.009791835389912526,
+    0.009628199206330824,
+    0.009401811878859285,
+    0.009208014408443436,
+    0.008988787066204767,
+    0.008805402649351096,
+    0.008607710863627865,
+    0.008507730061266311,
+    0.008422295468597343,
+    0.008230464504472438,
+    0.008025258820391259,
+    0.007970103251807298,
+    0.0077938753642283415,
+    0.007734516950540807,
+    0.00749240050620046,
+    0.007258650101223502,
+    0.007162740261507729,
+    0.007017470843340341,
+    0.0069087035410923025,
+    0.006843094077802474
+  ],
+  "fit_timings_seconds": {
+    "raw_fit_seconds": 2.228440499980934,
+    "raw_transform_seconds": 1.088628700003028,
+    "feature_scaling_seconds": 0.11599719995865598,
+    "pca_fit_seconds": 0.3372355999890715,
+    "pca_transform_seconds": 0.015050299989525229
+  },
+  "active_components": 8,
+  "fit_total": {
+    "seconds": 3.890214500017464,
+    "rss_before_mib": 389.140625,
+    "rss_after_mib": 554.44921875,
+    "sampled_peak_rss_mib": 647.828125,
+    "sample_interval_seconds": 0.02,
+    "cuda_peak_allocated_mib": null,
+    "cuda_peak_reserved_mib": null
+  },
+  "transform": {
+    "tune": {
+      "seconds": 0.019931000017095357,
+      "rss_before_mib": 554.44921875,
+      "rss_after_mib": 558.05078125,
+      "sampled_peak_rss_mib": 558.05078125,
+      "sample_interval_seconds": 0.02,
+      "cuda_peak_allocated_mib": null,
+      "cuda_peak_reserved_mib": null
+    },
+    "dev": {
+      "seconds": 0.2730333000072278,
+      "rss_before_mib": 558.05078125,
+      "rss_after_mib": 588.31640625,
+      "sampled_peak_rss_mib": 588.31640625,
+      "sample_interval_seconds": 0.02,
+      "cuda_peak_allocated_mib": null,
+      "cuda_peak_reserved_mib": null
+    }
+  },
+  "matrices_sha256": {
+    "train": "d57042059c020c225b0f6af9ab09e9ef8476d33c0006a30fe85814acf2ff49ca",
+    "tune": "be029039793a19f865e4350e1476bff4502f90cd7d5c10e276b6c987c5959dbb",
+    "dev": "e0d354a331415690b128bb4755fa1cf7c9edda1452b6fc707ad459bc5a21e337"
+  }
+}

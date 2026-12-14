@@ -1,0 +1,110 @@
+{
+  "rocket_balanced_100_42": {
+    "status": "ok",
+    "dev": 20
+  },
+  "rocket_balanced_100_43": {
+    "status": "ok",
+    "dev": 20
+  },
+  "rocket_balanced_100_44": {
+    "status": "ok",
+    "dev": 20
+  },
+  "rocket_balanced_200_42": {
+    "status": "ok",
+    "dev": 20
+  },
+  "rocket_balanced_200_43": {
+    "status": "ok",
+    "dev": 20
+  },
+  "rocket_balanced_200_44": {
+    "status": "ok",
+    "dev": 20
+  },
+  "rocket_balanced_500_42": {
+    "status": "ok",
+    "dev": 20
+  },
+  "rocket_balanced_500_43": {
+    "status": "ok",
+    "dev": 20
+  },
+  "rocket_balanced_500_44": {
+    "status": "ok",
+    "dev": 20
+  },
+  "rocket_random_100_42": {
+    "status": "ok",
+    "dev": 20
+  },
+  "rocket_random_100_43": {
+    "status": "ok",
+    "dev": 20
+  },
+  "rocket_random_100_44": {
+    "status": "ok",
+    "dev": 20
+  },
+  "rocket_random_200_42": {
+    "status": "ok",
+    "dev": 20
+  },
+  "rocket_random_200_43": {
+    "status": "ok",
+    "dev": 20
+  },
+  "rocket_random_200_44": {
+    "status": "ok",
+    "dev": 20
+  },
+  "rocket_random_500_42": {
+    "status": "ok",
+    "dev": 20
+  },
+  "rocket_random_500_43": {
+    "status": "ok",
+    "dev": 20
+  },
+  "rocket_random_500_44": {
+    "status": "ok",
+    "dev": 20
+  },
+  "rocket_cluster_100_42": {
+    "status": "ok",
+    "dev": 20
+  },
+  "rocket_cluster_100_43": {
+    "status": "ok",
+    "dev": 20
+  },
+  "rocket_cluster_100_44": {
+    "status": "ok",
+    "dev": 20
+  },
+  "rocket_cluster_200_42": {
+    "status": "ok",
+    "dev": 20
+  },
+  "rocket_cluster_200_43": {
+    "status": "ok",
+    "dev": 20
+  },
+  "rocket_cluster_200_44": {
+    "status": "ok",
+    "dev": 20
+  },
+  "rocket_cluster_500_42": {
+    "status": "ok",
+    "dev": 20
+  },
+  "rocket_cluster_500_43": {
+    "status": "ok",
+    "dev": 20
+  },
+  "rocket_cluster_500_44": {
+    "status": "ok",
+    "dev": 20
+  }
+}

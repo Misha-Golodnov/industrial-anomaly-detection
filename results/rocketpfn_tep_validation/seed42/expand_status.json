@@ -1,0 +1,18 @@
+{
+  "batch_B1": {
+    "status": "ok",
+    "dev": 75
+  },
+  "batch_B2": {
+    "status": "ok",
+    "dev": 75
+  },
+  "batch_B3": {
+    "status": "ok",
+    "dev": 75
+  },
+  "batch_B4": {
+    "status": "ok",
+    "dev": 75
+  }
+}

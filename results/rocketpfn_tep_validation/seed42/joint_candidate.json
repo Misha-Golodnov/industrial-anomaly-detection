@@ -1,0 +1,19 @@
+{
+  "config": {
+    "kind": "rocket",
+    "n_context": 100,
+    "pca": 8,
+    "permutations": 1,
+    "kernels": 100,
+    "context_seed": 42,
+    "detector_seed": 42,
+    "kernel_seed": 42,
+    "regressor_seed": 42,
+    "refit_features": false,
+    "batch": 64
+  },
+  "context_size_passed_dev20": null,
+  "batch_passed_dev20": true,
+  "status": "diagnostic_only",
+  "reason": "Неполная проверка или превышение критериев Dev20. Замер базовой конфигурации для оценки затрат."
+}

@@ -1,0 +1,38 @@
+{
+  "refit_100_42": {
+    "status": "ok",
+    "dev": 20
+  },
+  "refit_100_43": {
+    "status": "ok",
+    "dev": 20
+  },
+  "refit_100_44": {
+    "status": "ok",
+    "dev": 20
+  },
+  "refit_200_42": {
+    "status": "ok",
+    "dev": 20
+  },
+  "refit_200_43": {
+    "status": "ok",
+    "dev": 20
+  },
+  "refit_200_44": {
+    "status": "ok",
+    "dev": 20
+  },
+  "refit_500_42": {
+    "status": "ok",
+    "dev": 20
+  },
+  "refit_500_43": {
+    "status": "ok",
+    "dev": 20
+  },
+  "refit_500_44": {
+    "status": "ok",
+    "dev": 20
+  }
+}

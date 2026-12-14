@@ -1,0 +1,5 @@
+model,role,n_windows,n_runs,target_window_fpr,threshold,window_fpr,run_far
+stats,calibration,300,5,0.01,24.619947877690755,0.01,0.4
+stats,test,300,5,0.01,24.619947877690755,0.03333333333333333,0.6
+rocket,calibration,300,5,0.01,19.31264751799151,0.01,0.4
+rocket,test,300,5,0.01,19.31264751799151,0.016666666666666666,0.6
