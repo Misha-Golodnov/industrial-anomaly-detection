@@ -1,0 +1,35 @@
+{
+  "signature": {
+    "mode": "full",
+    "protocol_sha256": "f787b8c49b665e79b35d1c44525bf418aa035cff737b76cfd9368e5196ca12be",
+    "audit_sha256": "520d2c1d17e42aa69c1dee0dc8856cff77ca865b880db723fa2c9b886aaa69c0",
+    "input_runs_sha256": "7ff30e25a2ca959ac5d91a37ad00039433d652d2e5e224927fda4f09cfd901d8",
+    "tabpfn_batch": 128,
+    "classical_block": 8192
+  },
+  "total_windows": 1239000,
+  "runs": 10500,
+  "labels": {
+    "normal": 239000,
+    "transition": 20000,
+    "fault": 980000
+  },
+  "metadata_sha256": "25cec32271ff0c45bf9e4e055fdf2c7a9b503e73002e34c439a24335dfd31dd2",
+  "files": {
+    "test_runs.csv": "7ff30e25a2ca959ac5d91a37ad00039433d652d2e5e224927fda4f09cfd901d8",
+    "test_windows_0000000.csv.gz": "b63265f9eb6b36fe58291c7ace4415b163aa18c8392d3f1f4743c1baad8d274e",
+    "test_windows_0094400.csv.gz": "24ceab8124b4b31ebddd6713dc1972f0d738ba830a57e06dd6a67606a508c4ae",
+    "test_windows_0188800.csv.gz": "7d7a25837e40b55f133b64a7709857df0ea3b61063ffcc8c06f42833dc748b67",
+    "test_windows_0283200.csv.gz": "a299fe66af7d8d4334b4fbf70d75020605da85afa684174133b1221edb6b2be8",
+    "test_windows_0377600.csv.gz": "8eae615f4f615b0a3962f6a188d289a1355493150a0e02ae7027bbd694fbb17b",
+    "test_windows_0472000.csv.gz": "1f41150dad6629db830ca3d81e12cc87ed1befee7a9e5a638e294105afdf2b73",
+    "test_windows_0566400.csv.gz": "bc993565befa6b02cb7226b9ec53e8f0d7b62fc60dff4a245b5f8dbca052480e",
+    "test_windows_0660800.csv.gz": "8665aec7bdcc7669da91ecf22295795c4684191b748677ad8b80f4ed794a4b7f",
+    "test_windows_0755200.csv.gz": "b1e17bc6cf8f0d8556c8ea0d8d86e1a7224746e7995af5e308b934fe2b58d702",
+    "test_windows_0849600.csv.gz": "01aba7841b1829816bb18fcd5d56440b2819268e22b4ee2e4fa10a608ee96db7",
+    "test_windows_0944000.csv.gz": "0559dad2e7745407efd3bb55788f5984ae01b84a88cf7b1bba5e4b529549b62e",
+    "test_windows_1038400.csv.gz": "b887f6ec18c216119643febb4ef7cd7090ca16b880b0fb7d99d932e38aa7548e",
+    "test_windows_1132800.csv.gz": "83d066b62e63aad9143cf27755be08a0bd83b2b54e260eed0f51955114d49b0f",
+    "test_windows_1227200.csv.gz": "7505985030d7c962c854e82ec50e3ab6bf78fdeec81472c41e1c672103047367"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "files": [
+    "pr_and_roc.png",
+    "ap_and_run_far.png",
+    "fault_heatmaps.png",
+    "confirmation_tradeoffs.png",
+    "detection_delay.png",
+    "efficiency.png",
+    "sequence_E1.png",
+    "sequence_E2.png",
+    "sequence_E3.png",
+    "sequence_E4.png",
+    "sequence_E5.png",
+    "sequence_E6.png",
+    "sequence_comparison.png",
+    "sequence_E6_detailed.png",
+    "sequence_fault_zoom.png",
+    "score_examples.png"
+  ]
+}

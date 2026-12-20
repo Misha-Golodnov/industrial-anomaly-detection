@@ -1,0 +1,23 @@
+{
+  "signature": {
+    "window_manifest_sha256": "acd180be1b1afb9fd38e4d5629a708c67336f8e45932c7a28e8baf69f3151fac",
+    "preparation_sha256": "139af6f05bd3c23cf69a6695cba3eaa4621d997f2d23e4c9b1e07b036b670b10",
+    "feature_artifacts": {
+      "frozen_rocket.joblib": "bbb0dc9bebd82d60ff9302148637ff95545d9ea62ac6c2f5020a7632b88a3fc1",
+      "frozen_stats.joblib": "e981b828e94a8bed64a04b83e32a4747426442980f8961eb5a3d41e00630f9bb"
+    },
+    "runs_per_shard": 32
+  },
+  "total_windows": 472,
+  "labels": {
+    "normal": 272,
+    "transition": 4,
+    "fault": 196
+  },
+  "preparation_wall_seconds": 6.5752888999995776,
+  "files": {
+    "test_rocket.npy": "170c047be2b9828844f4552808588bc1910d881580800b7fbf125a7df4281664",
+    "test_stats.npy": "00ff054f7628e607db8958a10e9b2afac90acca247adbd147108feca49a55985",
+    "test_window_meta.csv": "102700d64fd12e94f62cc67e5f650c41e20a1e2ece6b44544cdae5d573f61add"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "status": "ok",
+  "first_committed_block": "packets\\E1\\block_0000000.npz",
+  "block_sha256": "0d13a7588e7f0c1a7eee4329c81817e8d0d8bcfc42cc720ec6175416d44be063",
+  "unchanged_after_resume": true,
+  "manifest_sha256": "acd180be1b1afb9fd38e4d5629a708c67336f8e45932c7a28e8baf69f3151fac",
+  "manifest_unchanged": true,
+  "reused_blocks": 1,
+  "new_blocks_for_e1_after_resume": 0,
+  "methods": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6"
+  ],
+  "windows": 472,
+  "bootstrap_repeats": 20,
+  "wall_seconds_including_stop_and_resume": 47.23002859999542
+}

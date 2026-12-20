@@ -1,0 +1,46 @@
+{
+  "signature": {
+    "protocol_sha256": "f787b8c49b665e79b35d1c44525bf418aa035cff737b76cfd9368e5196ca12be",
+    "feature_sha256": "00ff054f7628e607db8958a10e9b2afac90acca247adbd147108feca49a55985",
+    "meta_sha256": "102700d64fd12e94f62cc67e5f650c41e20a1e2ece6b44544cdae5d573f61add",
+    "implementation_sha256": "01d02c8f6122ed6c786c5d5c5a1646335d7e2f12822a9c4e73da2e3839c12699",
+    "model_loader_sha256": "661367be514ff4532b0d7bdcd204e3a57f53eac29f0a008ca0d3e0ea3e2bac46",
+    "evaluation_manifest_sha256": "acd180be1b1afb9fd38e4d5629a708c67336f8e45932c7a28e8baf69f3151fac",
+    "method": "E3",
+    "device": "cpu",
+    "versions": {
+      "numpy": "2.5.4",
+      "pandas": "3.1.0",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "sktime": "1.3.0",
+      "numba": "0.68.1",
+      "tabpfn": "10.3.0",
+      "tabpfn-extensions": "0.6.3",
+      "torch": "2.10.0",
+      "pyreadr": "0.5.8",
+      "psutil": "7.2.2"
+    }
+  },
+  "score_sha256": "edbd4f7a667dd8deb65f27c752590842aa6a0bb9d42f87942da9a9455beb2fb1",
+  "parts": {
+    "0000000.csv.gz": "b8a585e917d593f611d3d51674c0c9b8e2b7447f9b922733cd96ba281e19b3b5"
+  },
+  "threshold": 28.060377321365777,
+  "windows": 472,
+  "packets": 4,
+  "score_seconds": 14.948158499988494,
+  "windows_per_second": 31.57579577446702,
+  "seconds_per_window": 0.031669827330484096,
+  "peak_rss_mib": 655.80078125,
+  "peak_vram_mib": null,
+  "load_or_context_fit": {
+    "seconds": 2.9946033000014722,
+    "rss_before_mib": 391.1953125,
+    "rss_after_mib": 450.40234375,
+    "sampled_peak_rss_mib": 450.40234375,
+    "sample_interval_seconds": 0.02,
+    "cuda_peak_allocated_mib": null,
+    "cuda_peak_reserved_mib": null
+  }
+}

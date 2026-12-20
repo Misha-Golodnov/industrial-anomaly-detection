@@ -1,0 +1,22 @@
+{
+  "signature": {
+    "mode": "smoke",
+    "protocol_sha256": "f787b8c49b665e79b35d1c44525bf418aa035cff737b76cfd9368e5196ca12be",
+    "audit_sha256": "520d2c1d17e42aa69c1dee0dc8856cff77ca865b880db723fa2c9b886aaa69c0",
+    "input_runs_sha256": "7ff30e25a2ca959ac5d91a37ad00039433d652d2e5e224927fda4f09cfd901d8",
+    "tabpfn_batch": 128,
+    "classical_block": 8192
+  },
+  "total_windows": 472,
+  "runs": 4,
+  "labels": {
+    "normal": 272,
+    "transition": 4,
+    "fault": 196
+  },
+  "metadata_sha256": "102700d64fd12e94f62cc67e5f650c41e20a1e2ece6b44544cdae5d573f61add",
+  "files": {
+    "test_runs.csv": "b50662d174eeb81aa8a9a8e2cb498c4d4f9a9332f56544d473838e2e05bde80e",
+    "test_windows_0000000.csv.gz": "9887380ff39cae8846cc12b6d0128dc5272e68741b27e59012c46de779d967e5"
+  }
+}

@@ -1,0 +1,5 @@
+run_index,source,fault_number,simulation_run,row_start,row_stop,samples,first_sample,last_sample,onset_sample,windows,pressure_trip_sample,window_stop,window_start
+0,TEP_FaultFree_Testing,0,1,0,960,960,1,960,0,118,0,118,0
+1,TEP_FaultFree_Testing,0,2,960,1920,960,1,960,0,118,0,236,118
+2,TEP_Faulty_Testing,1,1,0,960,960,1,960,161,118,0,354,236
+3,TEP_Faulty_Testing,2,1,480000,480960,960,1,960,161,118,0,472,354

@@ -1,0 +1,5 @@
+representation,detector,device,score_direction,packet,n_windows,replayed_equal,max_abs_difference,mean_abs_difference,spearman,alarm_flip,seconds,rss_before_mib,rss_after_mib,sampled_peak_rss_mib,sample_interval_seconds,cuda_peak_allocated_mib,cuda_peak_reserved_mib
+stats,TabPFN,cpu,-outliers,0,128,False,1.430511474609375e-05,3.7513673305511475e-06,1.0,0.0,4.758988999994472,512.34375,662.609375,691.58203125,0.02,,
+stats,TabPFN,cpu,-outliers,20,128,False,1.4781951904296875e-05,4.597008228302002e-06,1.0,0.0,4.211764799998491,662.64453125,681.8046875,700.26953125,0.02,,
+rocket,TabPFN,cpu,-outliers,0,128,True,0.0,0.0,1.0,0.0,4.598629300002358,757.515625,797.41796875,822.390625,0.02,,
+rocket,TabPFN,cpu,-outliers,1,128,True,0.0,0.0,1.0,0.0,5.418351899992558,797.41796875,805.28515625,832.890625,0.02,,

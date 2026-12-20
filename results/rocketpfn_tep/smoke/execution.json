@@ -1,0 +1,20 @@
+{
+  "status": "ok",
+  "mode": "smoke",
+  "wall_seconds": 38.94034860000829,
+  "analysis_signature": {
+    "analysis_code": {
+      "rocketpfn_tep_analysis.py": "909cd5fcad514ba88ac459caa4a096a4176288e20f21a19ce4666a4a6b4289b9",
+      "rocketpfn_tep_figures.py": "371f9ad0337eaf1b2243d6fba740685490980e73db32efd7edaadf72185cb943",
+      "rocketpfn_tep_report.py": "46ff18c604dce3b6532c4e25e2814db087af93a1de35a9c75b7c483b894a6db2"
+    },
+    "scores": {
+      "E1": "44093051aee2643aef85524d3897e2a760caa7d9cfb0eca7540aa94020c6f002",
+      "E2": "1a8c475de29b959de09882cf631d92c83594797f043442ea7cd15679dc373140",
+      "E3": "20bded556007a978cdfc9ae826587c50a92cd4f5627895a077109c03c9b2fadd",
+      "E4": "53989faea9669fb68bd3f4f239a4a9a11f77e526dd4afe8e4ab0c9cdd361e429",
+      "E5": "1dad5b305f96db516cfc8d0c219dd1a917fda1ca760a4923d533a431f7016c58",
+      "E6": "144587cde3c7246e6345d350f115644522edcd031008550397afa7f8db474674"
+    }
+  }
+}
